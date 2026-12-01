@@ -108,7 +108,7 @@ This pipeline was assembled on the shoulders of named projects: [npm Trusted Pub
 
 If you're about to publish your first npm package, three things from this session that would have saved me a day:
 
-1. Use Trusted Publishing from the start. Configure it on your npm account before you cut the first release, even if the package name doesn't exist yet — npm allows pre-registration. Skip the Automation-token detour entirely.
+1. Bootstrap the package with an authenticated first publish (for example, an interactive publish with 2FA), then configure Trusted Publishing in that package's npm settings for subsequent releases.
 2. Search npm for similar names first. Run `npm search <yourname>` and check what comes back. If anything's within edit-distance two of yours, scope it to your org or user from the start.
 3. Pin `setup-node` to Node 24 specifically for the publish workflow. The OIDC exchange isn't in earlier bundled npm versions, and the failure mode is a misleading 404.
 
