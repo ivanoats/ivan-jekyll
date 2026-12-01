@@ -19,7 +19,7 @@
   "homepage": "https://github.com/ivanoats/ivan-jekyll#readme",
   "devDependencies": {
     "@sustainablewebsites/verdant-design": "0.1.1",
-    "purgecss": "^8.0.0"
+    "purgecss": "^9.1.0"
   },
   "overrides": {
     "postcss": "^8.5.23",
