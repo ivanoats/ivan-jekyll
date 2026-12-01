@@ -1,5 +1,3 @@
-<!-- borrow: Gladwell cold open -->
-<!-- carries: values=care-ethics over collateral damage | audience=indie maintainer and solo founder | bilingualism=risk containment in plain English -->
 ---
 layout: single
 title: The cleanest way to do a risky npm upgrade
@@ -10,6 +8,9 @@ tags:
 - pull-requests
 - maintenance
 ---
+
+<!-- borrow: Gladwell cold open -->
+<!-- carries: values=care-ethics over collateral damage | audience=indie maintainer and solo founder | bilingualism=risk containment in plain English -->
 
 The tell was not in `package.json`. It was in `git branch -vv`.
 
