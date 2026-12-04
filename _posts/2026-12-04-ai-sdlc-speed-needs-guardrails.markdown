@@ -3,6 +3,9 @@ layout: single
 title: "AI Made Coding Faster. Delivery Barely Moved."
 date: '2026-12-04 09:00:00'
 excerpt: "AI tools speed up the part of software work that was rarely the bottleneck. Research across more than 40 papers shows where the time goes instead: review queues, other teams' intakes and business context the model never had."
+header:
+  teaser: /assets/images/ai-sdlc/ai-sdlc-summary.png
+  og_image: /assets/images/ai-sdlc/ai-sdlc-summary.png
 tags:
 - ai
 - software-architecture
@@ -17,6 +20,11 @@ That is the clearest finding from two research reviews covering 42 papers on AI 
 The saved time doesn't disappear. It turns into a queue somewhere else: in front of senior reviewers, at the intake desks of security, platform and data teams, in validation work nobody planned for, and in the gap between what the model knows and what the business means. The studies point to the same fix. Teams that write their intent down as checkable specifications, give agents the business vocabulary they lack, and plan for the capacity of the teams they depend on keep more of the gain.
 
 This post is for software engineers, engineering managers, and the product and program managers who plan around what engineering says it can deliver.
+
+<figure>
+  <img src="/assets/images/ai-sdlc/ai-sdlc-summary.png" width="1600" height="900" loading="lazy" decoding="async" alt="Summary slide titled 'AI made coding faster. Delivery barely moved.' A five-step flow: Write code, 21 to 56 percent faster on well-scoped tasks in controlled trials; Review, 91 percent more review time alongside 98 percent more merged pull requests; Other teams, security, platform and data intakes whose added load nobody has measured; Validate, plausible artifacts are not validated decisions; Deliver, organizational delivery metrics flat, with Decathlon seeing coding 20 to 40 percent faster but delivery only 10 to 15 percent faster. Below, 'The keel that keeps the gains': specs with accountable owners, business vocabulary through ontologies, deterministic checks on every pull request, planning for dependent teams, and oversight tiered by risk.">
+  <figcaption>The post on one slide. Sources: Peng et al. (2023), Paradis et al. (2024), Farrag (2026) citing Faros AI, Gong &amp; Xiao (2026) and Chethan (2026).</figcaption>
+</figure>
 
 ## The bottleneck wasn't where we thought
 
