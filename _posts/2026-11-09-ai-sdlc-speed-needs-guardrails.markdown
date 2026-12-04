@@ -8,12 +8,11 @@ tags:
 - software-architecture
 - sdlc
 - engineering-management
-- wsg-check
 ---
 
 Anyone who has sailed a small boat in a building breeze learns this the hard way: more sail doesn't make you faster on its own. Past a certain point it just lays the boat over on its side. What lets a boat carry more sail is what's under the water, the keel and the ballast, the parts nobody photographs.
 
-I kept coming back to that picture while reading two research reviews on AI across the software development life cycle. Together they cover 42 papers from 2021 to 2026. The first review is fairly upbeat. The second is more skeptical, and better for it: it brings in the randomized trials, the security studies and the longitudinal data the first one mostly skipped.
+I kept coming back to that picture while reading two research reviews on AI across the software development life cycle. Together they cover 42 papers from 2021 to 2026. The first review is fairly upbeat. The second is more skeptical, and better for it: it brings in the randomized trials, the security studies and the longitudinal data the first one mostly skipped. Both were produced by an AI research tool, and when I checked them against the original papers, they got several details wrong. I've corrected what I could verify, and I flag what I couldn't further down.
 
 Both land in the same place. AI across the lifecycle can make delivery faster, but only when specification discipline and architectural governance are treated as real engineering work. Without them, you get a short burst of speed and a long tail of complexity, security flaws and debt.
 
@@ -21,7 +20,7 @@ This post is for the people who have to live with that: software engineers, engi
 
 ## Two findings, held together
 
-The first finding is that the speed is real, and conditional. Controlled trials show gains of 20–56% on well-scoped tasks (Peng et al., 2023; Paradis et al., 2024; Cui et al., 2026). Enterprise deployments that put AI across the whole lifecycle report much larger numbers, though from weaker study designs (Karuppuchamy, 2026; Beshane, 2026).
+The first finding is that the speed is real, and conditional. Controlled trials show gains of roughly 21–56% on well-scoped tasks (Peng et al., 2023; Paradis et al., 2024; Cui et al., 2026). Enterprise deployments that put AI across the whole lifecycle report much larger numbers, though from weaker study designs (Karuppuchamy, 2026; Beshane, 2026).
 
 The second is that erosion is real too. When code generation speeds up and nothing anchors the architecture, complexity, duplication and vulnerabilities pile up faster than anyone can review them (Alenezi, 2026a; He et al., 2025; Michels et al., 2026).
 
@@ -82,7 +81,7 @@ In fairness, the quality evidence is contested. A preregistered experiment with 
 
 This is the section I'd most want an engineering manager to read.
 
-Blain and Noiseux (2026) ran 3,500 AI-generated artifacts through a formal-methods analysis tool, and 55.8% had at least one vulnerability. Not every finding was formally proven, but 1,055 were. No model scored better than a D. In a smaller test of 50 prompts, explicitly asking for secure code lowered the vulnerability rate by only four percentage points.
+Blain and Noiseux (2026) gave 500 security-critical prompts to seven models and ran the resulting 3,500 artifacts through a formal-methods analysis tool. 55.8% had at least one vulnerability. Not every finding was formally proven, but 1,055 were, with concrete exploit inputs from the Z3 solver. No model scored better than a D. The authors work at the company that built the analysis tool, so weigh that the same way you'd weigh any vendor benchmark. In a smaller test of 50 prompts, explicitly asking for secure code lowered the vulnerability rate by only four percentage points.
 
 In a user study of 47 people, those with an AI assistant wrote less secure code than a control group and were more likely to believe their code was secure (Perry et al., 2022).
 
@@ -151,10 +150,10 @@ The second review collects five named patterns. I'm listing their claimed result
 | Specification-Driven Development (Alenezi, 2026a)       | Machine-readable contracts and deterministic validation gates                                                                         | 73% fewer security defects, about half the time to market, both from single case studies it cites |
 | Spec-Driven Agentic Development (Nguyen & Nguyen, 2026) | Intent, spec, agentic synthesis, multi-agent verification, human sign-off                                                             | Separates synthesis from release authority                      |
 | Cognitive Software Delivery (Ganapathi, 2025)           | Context mesh, Model Context Protocol, RAG and agent-to-agent orchestration                                                            | Up to two-thirds shorter cycle time, up to 90% fewer defects    |
-| Governed AI-Assisted Engineering (Kang, 2026)           | Oversight tiered by risk: humans in the loop for strategic work, over the loop for customer-facing work, automation with monitoring for internal work | Keeps 84–97% of agentic velocity, from analytical modeling      |
+| Governed AI-Assisted Engineering (Kang, 2026)           | Human oversight tiered by risk                                                                                                        | Keeps 84–97% of agentic velocity, from analytical modeling      |
 | GenOps (Beshane, 2026)                                  | Guardrailed planning, staged canary rollouts, immutable audit logs                                                                    | Zero safety policy violations, 47.2% less error-budget variance |
 
-The tiered-oversight idea in GAIE is the one I'd steal first. Not every change deserves the same amount of human attention, and giving every change the same review is one way review time balloons.
+The tiered-oversight idea in GAIE is the one I'd steal first: humans in the loop for strategic work, humans over the loop for customer-facing work, and automation with monitoring for internal work. Not every change deserves the same amount of human attention, and giving every change the same review is one way review time balloons.
 
 ## Four moves for architects
 
@@ -176,11 +175,11 @@ If you're a software engineer, the spec is now part of the deliverable, so write
 
 If you're an engineering manager, expect review load to rise and staff for it, because the numbers say it lands on your senior people. Measure end-to-end delivery, like lead time and change failure rate, rather than merged pull requests. Which decisions stay with people and which go to agents is a management decision, so make it on purpose and write it down. And somebody has to write the specs, fitness functions and policy checks. That's real work done by real people.
 
-If you're a product or program manager, plan on the 20–26% the controlled trials found for bounded work, not the 20× from someone else's case study. On a mature codebase, assume little or no gain until your own team has measured one. Your intent now feeds the pipeline directly, so a vague requirement can cost a wrong implementation built at machine speed. And put the approval gates on the schedule, because they take time.
+If you're a product or program manager, plan on the 21–26% the controlled trials found for realistic enterprise work, not the 56% from a single bounded task or the 20× from someone else's case study. On a mature codebase, assume little or no gain until your own team has measured one. Your intent now feeds the pipeline directly, so a vague requirement can cost a wrong implementation built at machine speed. And put the approval gates on the schedule, because they take time.
 
 ## After launch
 
-Governance doesn't stop at deployment. Distributed and multi-cloud systems drift, and they need continuous evaluation rather than a one-time architecture review (Arshad et al., 2025; Bucaioni et al., 2025). Mulluri (2026) looks at AI-assisted decision support for workload placement, resilience planning and cost. Others describe feedback loops that monitor architecture health, keep documentation tied to code revisions, and adjust configuration as operating constraints change (Arshad et al., 2025; Bucaioni et al., 2025).
+Governance doesn't stop at deployment. Distributed and multi-cloud systems drift, and they need continuous evaluation rather than a one-time architecture review (Arshad et al., 2025; Bucaioni et al., 2025). Mulluri (2026) looks at AI-assisted decision support for workload placement, resilience planning and cost. Others describe feedback loops that monitor architecture health, keep documentation tied to code revisions, and adjust configuration as operating constraints change.
 
 One thing none of these papers measure is what all this generation costs in energy. Throwing away nine generated drafts to keep the tenth is cheap per keystroke. At the scale of a whole engineering org, it isn't free. I'd like to see that column in the next round of benchmarks.
 
@@ -208,7 +207,7 @@ That's enough to learn from. The keel can get deeper once you know how much sail
 
 ## References
 
-Both reviews were found and analyzed with [Consensus](https://consensus.app). This post paraphrases their findings and points to the underlying papers.
+Both reviews were found and analyzed with [Consensus](https://consensus.app). This post paraphrases their findings and points to the underlying papers. The list below is all 42 papers the two reviews drew on, including a few this post doesn't cite directly.
 
 - Afroz, S., Feng, Z.-X., Menezes, T., Kimura, K., Trinkenreich, B., Steinmacher, I., & Sarma, A. (2025). The Fast and Spurious: Developer Productivity with GenAI. _Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering_. <https://doi.org/10.1145/3803437.3806710>
 - Alenezi, M. (2026a). Specification-Driven Development as the Foundation of AI-Native Enterprise Software Engineering. _arXiv, abs/2607.16680_. <https://doi.org/10.48550/arxiv.2607.16680>
