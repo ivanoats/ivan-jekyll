@@ -48,9 +48,9 @@ npm error code EOTP
 npm error This operation requires a one-time password from your authenticator.
 ```
 
-The token was a "Publish" token. Those still require interactive 2FA on every use. For CI you want an "Automation" token, which bypasses 2FA specifically for non-interactive contexts. I didn't know npm distinguished. The warning npm shows when you generate an Automation token (*"there are security risks with this option, please use Trusted Publishing instead"*) was pointing at a real alternative I should have reached for first. I missed it.
+The workflow passed `NPM_TOKEN` to npm as `NODE_AUTH_TOKEN`. npm asked for a one-time password, and the runner had nobody to answer the prompt. My release notes called the fix an “Automation token,” but [npm had retired classic tokens](https://github.com/orgs/community/discussions/179562) four months earlier.
 
-We did the swap. The next attempt failed differently.
+For a first publish from CI, [npm’s token-based option](https://docs.npmjs.com/using-private-packages-in-a-ci-cd-workflow/) is a granular access token with write access limited to the intended package or scope and **Bypass 2FA** enabled. Once the runner got past the password prompt, npm had something to say about the package name.
 
 ## Failure two — name too similar
 
@@ -64,11 +64,11 @@ I had no idea npm ran a name-similarity filter. The neighboring package, `es-che
 
 We scoped to `@sustainablewebsites/wsg-check`, an org I'd registered years ago for a different sustainability project. The CLI binary name stayed `wsg-check` (that's the `bin` field, separate from the package name), so the install line is `npm i -g @sustainablewebsites/wsg-check` but the command people actually run is unchanged.
 
-The third attempt published.
+The third attempt published v0.1.1 using the repository’s `NPM_TOKEN` secret.
 
 ## Failure three — the most instructive one
 
-The third attempt ran under Trusted Publishing, npm's OIDC-based replacement for tokens entirely. With Trusted Publishing, the npm registry is configured to trust GitHub Actions OIDC tokens that match a specific repo plus workflow filename. There's no token to leak, no secret to rotate.
+For v0.1.2, I switched the workflow to Trusted Publishing. With Trusted Publishing, the npm registry is configured to trust GitHub Actions OIDC tokens that match a specific repo plus workflow filename. There's no token to leak, no secret to rotate.
 
 The failure looked like this:
 
