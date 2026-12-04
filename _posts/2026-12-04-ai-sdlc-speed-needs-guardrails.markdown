@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Can Speed Up Delivery. Architecture Decides Whether It Lasts."
-date: '2026-11-09 09:00:00'
+date: '2026-12-04 09:00:00'
 excerpt: "What two research reviews covering 42 papers say about AI across the software lifecycle: where the speed is real, what it costs later, and what engineers, managers and product people can do about it."
 tags:
 - ai
@@ -211,7 +211,7 @@ Both reviews were found and analyzed with [Consensus](https://consensus.app). Th
 
 - Afroz, S., Feng, Z.-X., Menezes, T., Kimura, K., Trinkenreich, B., Steinmacher, I., & Sarma, A. (2025). The Fast and Spurious: Developer Productivity with GenAI. _Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering_. <https://doi.org/10.1145/3803437.3806710>
 - Alenezi, M. (2026a). Specification-Driven Development as the Foundation of AI-Native Enterprise Software Engineering. _arXiv, abs/2607.16680_. <https://doi.org/10.48550/arxiv.2607.16680>
-- Alenezi, M. (2026b). How AI Changes DevOps Performance: A Mechanism-Based Simulation.
+- Alenezi, M. (2026b). How AI Changes DevOps Performance: A Mechanism-Based Simulation. _arXiv, abs/2609.32414_. <https://doi.org/10.48550/arxiv.2609.32414>
 - Aluri, Y. S. (2025). Agentic AI Frameworks for Autonomous Enterprise Software Development Workflows. _International Journal of AI, BigData, Computational and Management Studies_. <https://doi.org/10.63282/3050-9416.ijaibdcms-v6i1p122>
 - Arifin, G. Y. (2026). An AI-Integrated Multi-Agent Product Development Pipeline for Autonomous Design-To-Production Software Delivery: Architecture and Evaluation. _International Journal of Scientific Interdisciplinary Research_. <https://doi.org/10.63125/bq24tw25>
 - Armesto, M., & Kolb, C. (2026). Orchestrating Human-AI Software Delivery: A Retrospective Longitudinal Field Study of Three Software Modernization Programs. _arXiv, abs/2603.20028_. <https://doi.org/10.48550/arxiv.2603.20028>
