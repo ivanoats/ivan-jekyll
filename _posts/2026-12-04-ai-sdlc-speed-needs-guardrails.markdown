@@ -10,7 +10,7 @@ tags:
 - engineering-management
 ---
 
-AI coding tools make developers faster at writing code. Across most organizations, they haven't made software reach customers much faster, because writing code was rarely what held delivery up.
+AI coding tools make developers faster at writing code. The evidence that this makes software reach customers faster is much weaker, because writing code is only one part of getting software into customers' hands.
 
 That is the clearest finding from two research reviews covering 42 papers on AI across the software development life cycle, published between 2021 and 2026, plus newer studies I added on business context and team coordination. Controlled trials found developers finished well-scoped tasks 21–56% faster with AI help. But a telemetry study of more than 10,000 developers found merged pull requests up 98%, review time up 91%, and organizational delivery metrics flat. At Decathlon China, AI made coding and testing 20–40% faster while overall delivery improved only 10–15%.
 
@@ -18,7 +18,7 @@ The saved time doesn't disappear. It turns into a queue somewhere else: in front
 
 This post is for software engineers, engineering managers, and the product and program managers who plan around what engineering says it can deliver.
 
-## Engineers were never the bottleneck
+## The bottleneck wasn't where we thought
 
 The Decathlon case, a 2026 study from the University of Hong Kong's Centre for AI, Management and Organization, follows a technology team of about 150 people. Once coding sped up, engineers' time went to "clarifying requirements, attending cross-team coordination meetings, synchronizing dependencies, and waiting for a release." One person there summed it up: "We thought AI would make engineers faster. Instead, it showed us engineers were never the bottleneck" (Gong & Xiao, 2026).
 
@@ -53,6 +53,8 @@ That extends an idea the original reviews already push. A spec is the contract f
 I've seen the same pattern in my own work. Give an AI tool a half-finished requirement and it will hand back a convincing design, a stack of tickets and working code within the hour. Nobody has checked the assumptions yet. AI doesn't remove ambiguity. It can turn ambiguity into implementation faster than an organization can resolve it.
 
 That output looks like progress. There are requirements documents, architecture diagrams and passing builds. But an artifact is not a validated decision. The risk isn't obviously bad work. It's plausible work, produced faster than anyone can confirm it's the right work, followed weeks later by the discovery that a basic assumption was wrong and the rework that comes with it. I've started calling that false acceleration.
+
+There's a second cost. Code written before anyone confirms the intent starts to become the decision. Once something works, teams plan around it. Tests get written, integrations take shape, and the schedule starts to assume the solution that's already there. Going back to question the assumption now looks like rework, even though nobody ever approved it. Cheap code makes it tempting to build first and clarify later, but reversing a wrong decision costs as much as it ever did. AI changes how easily a decision nobody made turns into a system everyone depends on.
 
 Once generating code is cheap, the slow steps are the ones that check it: validating requirements, reviewing architecture, integration testing and getting a service ready to run in production. So the number to watch is how quickly a team reaches an outcome that has been validated and that someone can support, not how quickly it generates code.
 
@@ -105,9 +107,11 @@ Agent context files, the AGENTS.md and CLAUDE.md files teams write to brief thei
 
 Both reviews land on specification-driven development (Alenezi, 2026a; Nguyen & Nguyen, 2026; Farrag, 2026). People own the intent. The intent is written down as a machine-readable spec. The model is free to generate code any way it likes, and deterministic checks sit between generation and production. Only what passes ships.
 
+That raises a question the reviews mostly skip: who owns the spec? Writing a requirement in a machine-readable format doesn't make it correct. Business rules still need a business owner, architectural constraints need someone with authority over the architecture, and security requirements need a security review. AI can help turn those decisions into executable contracts. It shouldn't quietly become the one making them. The more directly a spec drives the code, the more its ownership and sign-off matter.
+
 Some of those checks are familiar, like contract tests and schema validation. Architectural checks are less common. Fitness functions that run in CI can catch structural decay on each pull request before it reaches main (Mendoza et al., 2021; Bucaioni et al., 2024). The point is that a check passes or fails the same way every time. It doesn't depend on a reviewer's attention on a busy Friday. That's the same thinking behind [wsg-check](https://github.com/ivanoats/wsg-check), the sustainability checker I've been building.
 
-AI is good at proposing architectures. It can sketch three credible designs before lunch. What it doesn't know is your existing platforms, your integration constraints, your security obligations or what your operations team can actually run. AI can speed up architectural exploration. It can't take over architectural accountability. Someone still has to make the decision, write down why, and own it.
+AI is good at proposing architectures. It can sketch three credible designs before lunch. What it doesn't know is your existing platforms, your integration constraints, your security obligations or what your operations team can actually run. AI can speed up architectural exploration. It can't take over architectural accountability. Someone still has to make the decision, write down why, and own it. For the expensive, hard-to-reverse choices, it helps to name the evidence you need before committing, such as a working integration, a security check or a proof of concept, and to move freely on the choices that are easy to undo.
 
 The idea I'd borrow first is tiered oversight, from Kang's Governed AI-Assisted Engineering framework. Humans stay in the loop for strategic work, supervise from above for customer-facing work, and let automation with monitoring handle internal changes (Kang, 2026). Not every change needs the same human attention. Giving every change the same review is one way review queues balloon. Kang's claim that this keeps 84–97% of agentic speed comes from modeling, not deployments.
 
