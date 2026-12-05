@@ -7,6 +7,8 @@
 set -euo pipefail
 
 heroes=(
+  assets/images/Ivan-Hero-Hurricane-Ridge.jpg
+  assets/images/Ivan-Hero-Hurricane-Ridge-876w.jpg
   assets/images/ivan-smiling-teaching-1752w.jpg
   assets/images/ivan-smiling-teaching-876w.jpg
   assets/images/ivan-monitor-blog.jpg
