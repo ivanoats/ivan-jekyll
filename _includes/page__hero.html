@@ -1,18 +1,30 @@
 {%- assign hero_base = page.header.image | split: "." | pop | join: "." -%}
 {%- assign mobile_base = page.header.image_mobile | split: "." | pop | join: "." -%}
-{%- assign hero_avif = hero_base | append: ".avif" -%}
-{%- assign hero_webp = hero_base | append: ".webp" -%}
-{%- assign has_avif = site.static_files | where: "path", hero_avif | size -%}
-{%- assign has_webp = site.static_files | where: "path", hero_webp | size -%}
 {%- assign hero_size = site.data.image_sizes[page.header.image] -%}
 {%- assign mobile_size = site.data.image_sizes[page.header.image_mobile] -%}
+{%- if hero_size.width and mobile_size.width and page.header.image_mobile -%}
+  {%- assign use_widths = true -%}
+  {%- assign mobile_file = site.static_files | where: "path", page.header.image_mobile | first -%}
+{%- endif -%}
 <picture>
-  {%- if has_avif > 0 %}
-  <source type="image/avif" srcset="{% if page.header.image_mobile and mobile_size %}{{ mobile_base | append: '.avif' | relative_url }} {{ mobile_size.width }}w, {% endif %}{{ hero_avif | relative_url }}{% if hero_size %} {{ hero_size.width }}w{% endif %}" sizes="100vw">
-  {%- endif %}
-  {%- if has_webp > 0 %}
-  <source type="image/webp" srcset="{% if page.header.image_mobile and mobile_size %}{{ mobile_base | append: '.webp' | relative_url }} {{ mobile_size.width }}w, {% endif %}{{ hero_webp | relative_url }}{% if hero_size %} {{ hero_size.width }}w{% endif %}" sizes="100vw">
-  {%- endif %}
-  {%- assign hero_alt = page.header.image_description | default: "" | escape -%}
-  <img src="{{ page.header.image | relative_url }}" alt="{{ hero_alt }}" class="page__hero-image"{% if page.header.image_mobile and mobile_size and hero_size %} srcset="{{ page.header.image_mobile | relative_url }} {{ mobile_size.width }}w, {{ page.header.image | relative_url }} {{ hero_size.width }}w" sizes="100vw"{% endif %}{% if hero_size %} width="{{ hero_size.width }}" height="{{ hero_size.height }}"{% endif %} fetchpriority="high" decoding="async">
+  {%- assign formats = "avif,webp" | split: "," -%}
+  {%- for format in formats -%}
+    {%- assign desktop_path = hero_base | append: "." | append: format -%}
+    {%- assign desktop_variant = site.static_files | where: "path", desktop_path | first -%}
+    {%- if desktop_variant -%}
+      {%- capture candidates -%}
+        {%- if use_widths -%}
+          {%- assign mobile_path = mobile_base | append: "." | append: format -%}
+          {%- assign mobile_variant = site.static_files | where: "path", mobile_path | first -%}
+          {%- if mobile_variant -%}{{ mobile_path | relative_url }} {{ mobile_size.width }}w, {% endif -%}
+        {%- endif -%}
+        {{ desktop_path | relative_url }}{% if hero_size.width %} {{ hero_size.width }}w{% endif %}
+      {%- endcapture -%}
+      <source type="image/{{ format }}" srcset="{{ candidates | strip | escape }}"{% if hero_size.width %} sizes="100vw"{% endif %}>
+    {%- endif -%}
+  {%- endfor -%}
+  <img src="{{ page.header.image | relative_url | escape }}" alt="{{ page.header.image_description | escape }}" class="page__hero-image"
+    {% if mobile_file %}srcset="{{ page.header.image_mobile | relative_url | escape }} {{ mobile_size.width }}w, {{ page.header.image | relative_url | escape }} {{ hero_size.width }}w" sizes="100vw"{% endif %}
+    {% if hero_size.width and hero_size.height %}width="{{ hero_size.width }}" height="{{ hero_size.height }}"{% endif %}
+    fetchpriority="high" decoding="async">
 </picture>

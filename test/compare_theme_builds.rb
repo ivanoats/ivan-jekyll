@@ -58,6 +58,7 @@ before.each do |path, fields|
   if fields['og:type'] == 'article'
     postings = json_ld(doc).select { |item| item['@type'] == 'BlogPosting' }
     abort "#{path}: missing BlogPosting" unless postings.one? && postings.first['headline'] == fields['og:title']
+    abort "#{path}: BlogPosting URL differs from canonical" unless postings.first['url'] == fields['canonical']
   end
 
   css = doc.css('link[rel="stylesheet"]').map { |node| node['href'] }

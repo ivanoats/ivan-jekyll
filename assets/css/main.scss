@@ -83,7 +83,7 @@ figcaption, .meta { color: c(ink-muted); font-size: .9rem; }
 figcaption { margin-top: .4rem; }
 hr { border: 0; border-top: 1px solid c(border); }
 blockquote, .notice--info { border-inline-start: .25rem solid c(info); margin-inline: 0; padding: .75rem 1rem; background: c(surface-200); }
-.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose table { max-width: 100%; border-collapse: collapse; overflow-wrap: anywhere; }
 th, td { padding: .5rem; border: 1px solid c(border); text-align: start; }
 pre, code { font-family: v.$verdant-font-mono; font-size: .94em; }
 code, pre { background: c(surface-200); border-radius: v.$verdant-radius-sm; }
@@ -97,8 +97,11 @@ pre { overflow: auto; padding: 1rem; border: 1px solid c(border); }
 }
 .heading-link { font-size: .7em; text-decoration: none; }
 @media (hover: hover) {
-  .heading-link { opacity: 0; }
-  :is(h1,h2,h3,h4,h5,h6):hover .heading-link, .heading-link:focus-visible { opacity: 1; }
+  .heading-link { color: c(ink); opacity: .7; }
+  :is(h1,h2,h3,h4,h5,h6):hover .heading-link, .heading-link:focus-visible { color: c(accent); opacity: 1; }
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .heading-link { opacity: 1; }
 }
 .post-summary, .share, .adjacent, .related { padding-block: 1.25rem; border-top: 1px solid c(border); }
 .post-summary h2, .share h2, .related h2 { margin: 0; }

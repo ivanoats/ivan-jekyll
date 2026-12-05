@@ -4,6 +4,6 @@
   <ul class="link-list">
     <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ url }}"><i class="fab fa-facebook" aria-hidden="true"></i> Facebook</a></li>
     <li><a href="https://www.linkedin.com/shareArticle?mini=true&amp;url={{ url }}"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
-    <li><a href="https://bsky.app/intent/compose?text={{ page.title | url_encode }}%20{{ url }}"><i class="fab fa-bluesky" aria-hidden="true"></i> Bluesky</a></li>
+    <li><a href="https://bsky.app/intent/compose?text={{ page.title | markdownify | strip_html | strip | replace: '&amp;', '&' | url_encode }}%20{{ url }}"><i class="fab fa-bluesky" aria-hidden="true"></i> Bluesky</a></li>
   </ul>
 </nav>

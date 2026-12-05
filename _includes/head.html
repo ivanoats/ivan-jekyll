@@ -1,14 +1,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% assign description = page.description | default: page.excerpt | default: site.description | markdownify | strip_html | newline_to_br | strip_newlines | replace: '<br />', ' ' | strip | escape_once %}
-{% assign canonical = page.canonical_url | default: page.url | replace: '/index.html', '/' | absolute_url | escape %}
+{% assign canonical = page.canonical_url | default: page.url | replace: '/index.html', '/' | absolute_url %}
 <meta name="description" content="{{ description }}">
 <meta name="author" content="{{ site.author.name | escape }}">
-<link rel="canonical" href="{{ canonical }}">
+<link rel="canonical" href="{{ canonical | escape }}">
 <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
 <meta property="og:locale" content="{{ site.locale }}">
 <meta property="og:site_name" content="{{ site.title | escape }}">
-<meta property="og:title" content="{{ title }}">
-<meta property="og:url" content="{{ canonical }}">
+<meta property="og:title" content="{{ include.title }}">
+<meta property="og:url" content="{{ canonical | escape }}">
 <meta property="og:description" content="{{ description }}">
 {% assign image = page.header.og_image | default: page.header.image | default: page.header.teaser %}
 {% if image %}<meta property="og:image" content="{{ image | absolute_url | escape }}">{% endif %}
