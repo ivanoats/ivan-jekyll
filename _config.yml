@@ -47,6 +47,10 @@ exclude:
   - package.json
   - Rakefile
   - README
+  - README.md
+  - AGENTS.md
+  - CLAUDE.md
+  - project_plan.md
   - tmp
   - /docs
   - /test

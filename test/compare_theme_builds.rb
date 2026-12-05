@@ -11,19 +11,24 @@ def meta_tags(head)
   end
 end
 
+def json_ld(node)
+  node.css('script[type="application/ld+json"]').map { |script| JSON.parse(script.text) }
+end
+
 def metadata(head)
   fields = meta_tags(head)
   head.css('link[rel="canonical"], link[rel="prev"], link[rel="next"], link[rel="alternate"]').each do |link|
     fields[link['rel']] = link['href']
   end
   fields['title'] = head.at_css('title')&.text
-  fields['schema'] = head.css('script[type="application/ld+json"]').map { |node| JSON.parse(node.text) }
+  # The old theme described posts with microdata in the body; posts now carry BlogPosting JSON-LD.
+  fields['schema'] = json_ld(head).reject { |item| item['@type'] == 'BlogPosting' }
   fields
 end
 
 def inventory(root)
   root.glob('**/*.html').to_h do |file|
-    doc = Nokogiri::HTML5(file.read)
+    doc = Nokogiri::HTML5(file.read(encoding: 'UTF-8'))
     path = file.relative_path_from(root).to_s
     fields = metadata(doc.at_css('head'))
     if path.start_with?('blog/')
@@ -35,7 +40,7 @@ def inventory(root)
 end
 
 def xml_values(root, file, xpath)
-  Nokogiri::XML((root / file).read).remove_namespaces!.xpath(xpath).map(&:to_xml)
+  Nokogiri::XML((root / file).read(encoding: 'UTF-8')).remove_namespaces!.xpath(xpath).map(&:to_xml)
 end
 
 abort 'Expected two built site directories' unless ARGV.size == 2
@@ -47,8 +52,13 @@ before.each do |path, fields|
   fields.merge(after.fetch(path)).each_key do |key|
     abort "#{path}: #{key} changed" unless fields[key] == after.fetch(path)[key]
   end
-  doc = Nokogiri::HTML5((candidate / path).read)
+  doc = Nokogiri::HTML5((candidate / path).read(encoding: 'UTF-8'))
   next unless fields['canonical']
+
+  if fields['og:type'] == 'article'
+    postings = json_ld(doc).select { |item| item['@type'] == 'BlogPosting' }
+    abort "#{path}: missing BlogPosting" unless postings.one? && postings.first['headline'] == fields['og:title']
+  end
 
   css = doc.css('link[rel="stylesheet"]').map { |node| node['href'] }
   fingerprint = %r{\A/assets/css/main\.[a-f0-9]{12}\.css\z}

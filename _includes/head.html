@@ -20,6 +20,13 @@
 {% if page.last_modified_at %}<meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
 {% if paginator.previous_page %}<link rel="prev" href="{{ paginator.previous_page_path | absolute_url }}">{% endif %}
 {% if paginator.next_page %}<link rel="next" href="{{ paginator.next_page_path | absolute_url }}">{% endif %}
+{% if page.date %}
+{% assign headline = page.title | default: site.title | markdownify | strip_html | strip_newlines | strip %}
+{% assign summary = page.description | default: page.excerpt | default: site.description | markdownify | strip_html | strip_newlines | strip %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ headline | jsonify }},"description":{{ summary | jsonify }},"url":{{ canonical | jsonify }},"datePublished":{{ page.date | date_to_xmlschema | jsonify }}{% if page.last_modified_at %},"dateModified":{{ page.last_modified_at | date_to_xmlschema | jsonify }}{% endif %}{% if image %},"image":{{ image | absolute_url | jsonify }}{% endif %},"author":{"@type":"Person","name":{{ site.author.name | jsonify }},"url":{{ '/' | absolute_url | jsonify }}}}
+</script>
+{% endif %}
 {% if page.url == '/' %}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":{{ site.author.name | jsonify }},"url":{{ '/' | absolute_url | jsonify }}}
