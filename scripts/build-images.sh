@@ -11,6 +11,8 @@ heroes=(
   assets/images/ivan-smiling-teaching-876w.jpg
   assets/images/salish-sea-ferry-map-1752w.png
   assets/images/salish-sea-ferry-map-876w.png
+  assets/images/puget-sound-ferry-terrain-1752w.png
+  assets/images/puget-sound-ferry-terrain-876w.png
   assets/images/ivan-monitor-blog.jpg
 )
 
