@@ -1,8 +1,8 @@
 ---
 layout: single
-title: "AI Made Coding Faster. Delivery Barely Moved."
+title: "AI Speeds Up Coding, but Research Shows Delivery Barely Moves"
 date: '2026-12-04 09:00:00'
-excerpt: "AI tools speed up the part of software work that was rarely the bottleneck. Research across more than 40 papers shows where the time goes instead: review queues, other teams' intakes and business context the model never had."
+excerpt: "AI tools speed up the part of software work that was rarely the bottleneck. Research across more than 40 papers shows where the time goes instead, mostly into review and into waiting on other teams."
 header:
   teaser: /assets/images/ai-sdlc/ai-sdlc-summary.png
   og_image: /assets/images/ai-sdlc/ai-sdlc-summary.png
@@ -13,115 +13,103 @@ tags:
 - engineering-management
 ---
 
-AI coding tools make developers faster at writing code. The evidence that this makes software reach customers faster is much weaker, because writing code is only one part of getting software into customers' hands.
+AI coding tools really do make developers faster at writing code. I use them every day and I'm not giving them back. But the evidence that any of this gets software to customers faster is a lot thinner, because typing code was never most of the job.
 
-That is the clearest finding from two research reviews covering 42 papers on AI across the software development life cycle, published between 2021 and 2026, plus newer studies I added on business context and team coordination. Controlled trials found developers finished well-scoped tasks 21–56% faster with AI help. But a telemetry study of more than 10,000 developers found merged pull requests up 98%, review time up 91%, and organizational delivery metrics flat. At Decathlon China, AI made coding and testing 20–40% faster while overall delivery improved only 10–15%.
+That's the short version of what I found reading two research reviews that together cover 42 papers on AI across the software development life cycle, published from 2021 to 2026. (Yes, 42. Douglas Adams fans, I'm sorry to report it is not the answer to everything.) I added some newer studies on business context and team coordination to my review, because I couldn't help myself. In controlled trials, developers with AI help finished small, well-defined tasks anywhere from a fifth to about half faster. Then one company tracked more than 10,000 developers. They merged about twice as many pull requests and spent nearly twice as long in review, and their organizations shipped no faster. At Decathlon China, coding and testing sped up by roughly a third, and delivery improved by about a tenth.
 
-The saved time doesn't disappear. It turns into a queue somewhere else: in front of senior reviewers, at the intake desks of security, platform and data teams, in validation work nobody planned for, and in the gap between what the model knows and what the business means. The studies point to the same fix. Teams that write their intent down as checkable specifications, give agents the business vocabulary they lack, and plan for the capacity of the teams they depend on keep more of the gain.
+So where does the saved time go? It doesn't vanish. It turns into a line somewhere else. It piles up in front of your senior reviewers and at the intake desks of security, platform and data teams. It hides in validation work nobody planned for, and in the gap between what the model knows and what your business actually means. The teams that hang on to the gain do the slow, unglamorous work first. They write down what they intend in a form a machine can check, and they ask the teams downstream whether they can take more work before dumping it on them.
 
-This post is for software engineers, engineering managers, and the product and program managers who plan around what engineering says it can deliver.
+I wrote this for software engineers and engineering managers, and for the product and program managers who have to plan around whatever engineering promises.
 
 <figure>
   <img src="/assets/images/ai-sdlc/ai-sdlc-summary.png" width="1600" height="900" loading="lazy" decoding="async" alt="Summary slide titled 'AI made coding faster. Delivery barely moved.' A five-step flow: Write code, 21 to 56 percent faster on well-scoped tasks in controlled trials; Review, 91 percent more review time alongside 98 percent more merged pull requests; Other teams, security, platform and data intakes whose added load nobody has measured; Validate, plausible artifacts are not validated decisions; Deliver, organizational delivery metrics flat, with Decathlon seeing coding 20 to 40 percent faster but delivery only 10 to 15 percent faster. Below, 'The keel that keeps the gains': specs with accountable owners, business vocabulary through ontologies, deterministic checks on every pull request, planning for dependent teams, and oversight tiered by risk.">
-  <figcaption>The post on one slide. Sources: Peng et al. (2023), Paradis et al. (2024), Farrag (2026) citing Faros AI, Gong &amp; Xiao (2026) and Chethan (2026).</figcaption>
+  <figcaption>The whole post on one slide, for the skimmers. I see you. Sources: Peng et al. (2023), Paradis et al. (2024), Farrag (2026) citing Faros AI, Gong &amp; Xiao (2026) and Chethan (2026).</figcaption>
 </figure>
 
-## The bottleneck wasn't where we thought
+## Speed gains are real, but decreasing YoY
 
-The Decathlon case, a 2026 study from the University of Hong Kong's Centre for AI, Management and Organization, follows a technology team of about 150 people. Once coding sped up, engineers' time went to "clarifying requirements, attending cross-team coordination meetings, synchronizing dependencies, and waiting for a release." One person there summed it up: "We thought AI would make engineers faster. Instead, it showed us engineers were never the bottleneck" (Gong & Xiao, 2026).
+Four controlled studies give the best evidence on speed. They don't agree nearly as neatly as the conference keynotes would have you believe:
 
-Google's 2025 DORA report, a survey of nearly 5,000 technology professionals, describes AI as an amplifier. It magnifies whatever an organization already does well, and whatever it does badly (DORA, 2025).
+| Study                         | Setting                                                          | Result              |
+| :---------------------------- | :--------------------------------------------------------------- | :------------------ |
+| Peng et al., 2023 (GitHub)    | 95 professional developers, one bounded JavaScript task          | 55.8% faster        |
+| Paradis et al., 2024 (Google) | 96 engineers, a complex enterprise-grade task                    | 21% faster          |
+| Cui et al., 2026              | Field experiments at Microsoft, Accenture and a Fortune 100 firm | 26% more tasks done |
+| Becker et al., 2025 (METR)    | 16 experienced developers, 246 real tasks in mature projects     | 19% slower          |
 
-The review-time numbers show the first place the work piles up. Farrag (2026) cites the Faros AI telemetry behind the figures above: twice the merged pull requests, nearly twice the review time, no change in delivery. Reviewers are usually the most senior people on the team. The speed showed up in the editor and stalled before it reached customers.
+The pattern is pretty simple. The harder the work, the smaller the gain. That 56% number you've seen in a dozen slide decks came from one small, tidy task, and the study's margin of error was wide enough to sail a ferry through. On a complex enterprise task, Google measured a gain of about a fifth. And in the METR trial, experienced developers working in mature projects they knew well actually got slower with AI tools, by about a fifth, even though they expected to speed up. (I find this one both hilarious and a little too relatable.) Xu et al. (2025) found the gains went mostly to less-experienced developers, while each project's core developers wrote less of their own code and spent more time reviewing everybody else's.
 
-The second place is other teams. Most features depend on someone else: a security review, a platform change, a data team's pipeline, a legal sign-off. If your team doubles its output and the security team's capacity stays the same, you haven't sped up. You've moved your queue onto them. Before a team rolls out AI tooling, it's worth asking a few plain questions:
+Case studies of AI across the whole delivery pipeline report way bigger numbers, with lead times cut in half and deployments many times more frequent (Karuppuchamy, 2026; Ganapathi, 2025; Beshane, 2026). None of them had randomized controls, and one, a DevSecOps study, covers a single team over two sprints (Gunawan et al., 2026). Two sprints! I read these as a postcard from a well-governed pipeline, not a forecast for yours.
+
+## The bottleneck shifted to validation and other teams
+
+The Decathlon case is a 2026 study from the University of Hong Kong's Centre for AI, Management and Organization. It follows a technology team of about 150 people. Once coding sped up, engineers' time went to "clarifying requirements, attending cross-team coordination meetings, synchronizing dependencies, and waiting for a release." Sound familiar? One person there put it perfectly: "We thought AI would make engineers faster. Instead, it showed us engineers were never the bottleneck" (Gong & Xiao, 2026).
+
+Google's 2025 DORA report, a survey of nearly 5,000 technology professionals, calls AI an amplifier. It turns up the volume on whatever an organization already does well, and on whatever it does badly (DORA, 2025). If your process was a mess before, congratulations, now it's a louder mess.
+
+Review is the first place the work piles up. Farrag (2026) cites the Faros AI telemetry behind the numbers above: twice the merged pull requests, nearly twice the review time, and no change in delivery. Who does the reviewing? Usually your most senior people. The speed showed up in the editor and then sat in traffic on the way to customers.
+
+Other teams are the second place. Most features depend on somebody else, whether that's a security review, a platform change or a sign-off from legal. If your team doubles its output and the security team's capacity stays the same, you didn't speed up. You just moved your queue onto their desk. Before rolling out AI tooling, it's worth asking a few boring questions:
 
 - Which other teams' intakes does our work pass through?
-- How long is each queue today?
-- Has anyone told those teams to expect more requests, and can they absorb them?
+- How long is each of those queues today?
+- Has anyone actually told those teams to expect more requests, and can they handle them?
 
-I couldn't find a study that measures this directly. Nobody has published data on how AI adoption in one team changes the workload of the teams it depends on. Coordination research on AI agents themselves isn't encouraging, though. In Stanford's CooperBench, coding agents paired up to share work succeeded about 30% less often than agents working alone, and letting them talk to each other barely helped (Khatua et al., 2026).
+I looked hard for a study that measures this and came up empty. Nobody has published data on how AI adoption in one team changes the workload of the teams it leans on.
 
-## The business context the model doesn't have
+The closest evidence comes from a very different kind of team. You might think the fix for coordination costs is to hand more of the work to AI agents. That only works if the agents coordinate well with each other, and right now they don't. In Stanford's CooperBench, coding agents paired up to share a task did noticeably worse than agents working alone, and letting them message each other barely helped (Khatua et al., 2026). Turns out group projects are hard for robots too.
 
-The third gap is meaning. A model can write a function to update an order. It doesn't know what your company counts as an order, which statuses are legal, or who has to approve a refund. Recent studies test what happens when you hand that knowledge to an AI agent in structured form, as an ontology or knowledge graph, and check its output against it.
+## Ontology helps AI agents with business context
 
-The most striking result comes from a Siemens preprint on industrial AI agents. When the agent could fill in tool parameters freely, it invented equipment identifiers in 31 of 72 queries, or 43%. When the parameters were limited to values defined in the ontology, that fell to zero. Worse than the invention itself: in 27 of the 31 bad calls, the lookup came back empty and the agent reported "no issues" (Chethan, 2026). A made-up ID turned into a false all-clear.
+The third gap is meaning. A model can write you a function that updates an order in about four seconds. It has no idea what your company counts as an order, or who has to approve a refund. Some recent studies test what happens when you hand that knowledge to an AI agent in a structured form, an ontology or knowledge graph, and check its work against it.
 
-Researchers at Oxford and the UK's STFC built a knowledge graph of business processes and the services behind them. With it, an agent completed 39% of multi-step tasks, against 10% for a standard retrieval setup, and nearly stopped calling services with invented codes: 3 invalid calls in 101, against 100 in 127 (Khan & Farea, 2026).
+The one that stuck with me comes from a Siemens preprint. An engineer there gave an AI agent tools for querying factory equipment and let it type in whatever equipment IDs it thought it needed. In nearly half the test questions, it just made IDs up. When the tools only accepted IDs listed in the ontology, the fabrication stopped. The scary part is what happened to the made-up IDs. Most matched nothing, so the lookup came back empty, and the agent cheerfully reported no issues (Chethan, 2026). An invented ID turned into a false all-clear. That's the kind of bug that gets someone hurt in a factory.
 
-A third study measured accuracy on enterprise tasks across three models. Answers grounded in an ontology scored 0.77, against 0.58 for ungrounded answers. Plain document retrieval did about as well as the ontology, at 0.83. Grounding helped most where the model knew least about the domain (Luong Tuan & Sanyal, 2026).
+A team at Oxford and the UK's STFC tried something similar with business processes. They mapped which services belong to which process, and in what order, and gave that map to an agent. It finished almost four times as many multi-step tasks as an agent working from ordinary document search, and it almost never called a service with a code that didn't exist (Khan & Farea, 2026).
 
-All three come with caveats. The Siemens and enterprise-ontology papers were written by people who built the systems they test, and the Oxford validator shares metadata with its own graph, so its low error rate is partly by design. None are randomized trials. The direction is consistent, though: an agent given a defined business vocabulary, and checked against it, makes fewer confident mistakes.
+A third study is a nice cold shower. Grounding answers in an ontology made them more accurate than no grounding at all, but plain old document search did about as well. The ontology helped most where the model knew the least about the field (Luong Tuan & Sanyal, 2026).
 
-That extends an idea the original reviews already push. A spec is the contract for the code. An ontology is the contract for the business: what the nouns mean, which states are allowed and who signs off.
+Grain of salt time. None of these are randomized trials. Two were written by the people who built the system being tested, and the Oxford team's checker draws on the same data as its map, which flatters its error rate. Still, they point the same way. An agent that knows your business vocabulary, and gets checked against it, makes fewer confident mistakes.
+
+The original reviews already make the case that a spec is the contract for the code. I'd go one step further and call an ontology the contract for the business. It's where you write down what your words actually mean.
 
 ## Faster at the wrong thing
 
-I've seen the same pattern in my own work. Give an AI tool a half-finished requirement and it will hand back a convincing design, a stack of tickets and working code within the hour. Nobody has checked the assumptions yet. AI doesn't remove ambiguity. It can turn ambiguity into implementation faster than an organization can resolve it.
+I've run into a related problem in my own work. Hand an AI tool a half-baked requirement and within the hour it'll give you a convincing design and working code. Nobody has checked the assumptions yet. AI doesn't remove ambiguity. It can turn ambiguity into running software faster than an organization can figure out what it actually wanted.
 
-That output looks like progress. There are requirements documents, architecture diagrams and passing builds. But an artifact is not a validated decision. The risk isn't obviously bad work. It's plausible work, produced faster than anyone can confirm it's the right work, followed weeks later by the discovery that a basic assumption was wrong and the rework that comes with it. I've started calling that false acceleration.
+All that output looks like progress, right down to the green build. But a pile of artifacts isn't a validated decision. The danger isn't obviously bad work, which is easy to catch. It's plausible work, produced faster than anyone can confirm it's the right work, and then weeks later someone discovers a basic assumption was wrong and the rework begins. I've started calling that false acceleration.
 
-There's a second cost. Code written before anyone confirms the intent starts to become the decision. Once something works, teams plan around it. Tests get written, integrations take shape, and the schedule starts to assume the solution that's already there. Going back to question the assumption now looks like rework, even though nobody ever approved it. Cheap code makes it tempting to build first and clarify later, but reversing a wrong decision costs as much as it ever did. AI changes how easily a decision nobody made turns into a system everyone depends on.
+There's a sneakier cost too. Code written before anyone confirms the intent quietly becomes the decision. Once something works, teams plan around it, and pretty soon the whole schedule assumes it. Questioning it now feels like rework, even though nobody ever approved it in the first place. Cheap code makes "build first, figure it out later" really tempting, but undoing a wrong decision costs just as much as it always did. What AI changes is how easily a decision nobody made turns into a system everybody depends on.
 
-Once generating code is cheap, the slow steps are the ones that check it: validating requirements, reviewing architecture, integration testing and getting a service ready to run in production. So the number to watch is how quickly a team reaches an outcome that has been validated and that someone can support, not how quickly it generates code.
+Once writing code is cheap, the slow steps are the ones that check it. Validating requirements, reviewing architecture, integration testing and getting a service ready for production still need people paying attention. So the number worth watching is how fast a team reaches an outcome that's been validated and that someone can actually support. How fast it spits out code is the wrong scoreboard.
 
-## The speed gains are real, and narrow
+## The bill comes later
 
-The strongest evidence on speed comes from four controlled studies, and they don't agree as neatly as headlines suggest:
+He et al. (2025) followed open-source projects after they adopted Cursor. Velocity spiked for a bit. Static-analysis warnings and code complexity kept climbing, and the rising complexity slowed the projects down over time. It's a sugar rush, basically.
 
-| Study                         | Setting                                                             | Result              |
-| :---------------------------- | :------------------------------------------------------------------ | :------------------ |
-| Peng et al., 2023 (GitHub)    | 95 professional developers, one bounded JavaScript task             | 55.8% faster        |
-| Paradis et al., 2024 (Google) | 96 engineers, a complex enterprise-grade task                       | 21% faster          |
-| Cui et al., 2026              | Field experiments at Microsoft, Accenture and a Fortune 100 firm    | 26% more tasks done |
-| Becker et al., 2025 (METR)    | 16 experienced developers, 246 real tasks in mature projects        | 19% slower          |
+GitClear data reviewed by Michels et al. (2026) shows refactoring falling from a quarter of all changes to under a tenth, while duplicated code roughly quadrupled. That data is observational and comes from a vendor, so hold it loosely.
 
-The 55.8% figure shows up in a lot of slide decks. It comes from 95 recruited developers (70 finished) on a single, well-bounded JavaScript task, and its confidence interval runs from 21% to 89%. Google's trial found about 21%, also with a wide interval. As tasks got more complex and developers knew their codebase better, the gain shrank. In the METR trial it reversed: experienced open-source developers working on mature projects were 19% slower with AI tools allowed, even though they and outside experts had predicted a speedup (Becker et al., 2025).
+A survey of several hundred developers found frequent AI users did finish tasks faster, but they also reported heavier review loads and the constant mental drain of double-checking the output (Afroz et al., 2025). The effort mostly moved into checking instead of going away. To be fair, a preregistered experiment found no significant maintainability penalty from AI-assisted code (Borg et al., 2026).
 
-Xu et al. (2025) saw the same split from another angle. AI help raised productivity mostly for less-experienced developers, while core developers reviewed 6.5% more code and wrote 19% less of their own.
+Security is where I'd want an engineering manager to tap the brakes. Blain and Noiseux (2026) asked seven models to write code for hundreds of security-sensitive tasks, then checked the results with a formal verification tool. More than half had at least one vulnerability, and over a thousand of the flaws were proven exploitable. No model scored better than a D. Politely asking the models to write secure code barely helped. The authors work at the company that built the analysis tool, so weigh it like any vendor benchmark.
 
-Studies of whole-lifecycle enterprise deployments report much bigger numbers:
+In a small user study, people with an AI assistant wrote less secure code than a control group and felt more confident that it was secure (Perry et al., 2022). That's the worst possible combination. Prompt injection attacks got agentic coding editors to run malicious commands in most attempts (Liu et al., 2025).
 
-| Metric                                | Reported outcome                 | Study design                      |
-| :------------------------------------ | :------------------------------- | :-------------------------------- |
-| Cycle and lead time                   | 40–67% shorter                   | Case studies                      |
-| Lead time, AI-augmented DevSecOps     | 39.2% shorter (Cohen's d = 1.32) | One team, two sprints, no control |
-| Deployment cycle time, GenOps         | 55.7% shorter                    | 15,847 deployments, three orgs    |
-| Deployment frequency                  | Up to 20×                        | Case studies                      |
-| Defect rates                          | Up to 90% lower                  | Multi-industry case studies       |
+Documentation rots too. AI makes design notes cheap to write, but they still need someone to keep them true. Generated docs go stale as the code moves, and nobody notices until someone builds on an outdated assumption. The silver lining is that the same tools are good at comparing a spec, a test suite and the code and pointing out where they disagree. Put them to work on that.
 
-Sources: Karuppuchamy (2026), Kumar (2023), Ganapathi (2025), Gunawan et al. (2026), Beshane (2026).
+Agent context files, the AGENTS.md and CLAUDE.md files teams write to brief their tools, rarely mention security. In one study, most of these files explained how to run the tests and how the code was organized. Only about one in seven said anything about security at all (Chatlatanagulchai et al., 2025). Here's a fun homework assignment. If you keep one of these files, search it for the word "security." It takes ten seconds, and I'll wait.
 
-None of these had randomized controls. The DevSecOps study covers one team over two sprints, and in places calls its own baseline hypothetical. I read them as what's possible in a well-governed pipeline, not what a team should expect. It's worth noting that the governance-first designs report some of the strongest results.
+## How teams keep the gains
 
-## The costs show up later
+Both reviews end up recommending specification-driven development (Alenezi, 2026a; Nguyen & Nguyen, 2026; Farrag, 2026). People own the intent, and they write it down as a spec a machine can read. The model can generate code however it likes, and deterministic checks stand between it and production like a bouncer with a clipboard. Only what passes gets in.
 
-He et al. (2025) followed open-source projects after they adopted Cursor. Velocity spiked briefly. Static-analysis warnings and code complexity kept climbing, and the rising complexity slowed the projects down over time.
+That raises a question the reviews mostly dodge. Who owns the spec? Writing a requirement in a machine-readable format doesn't make it right. A business rule still needs a real person in the business who owns it, and a security requirement still needs a security review. AI can help turn those decisions into executable contracts, but it shouldn't quietly become the one making them. The more directly a spec drives the code, the more it matters who signed off on it.
 
-GitClear data reviewed by Michels et al. (2026) shows refactoring falling from 25% of all changes to under 10%, while duplicated code rose about fourfold. That data is observational and vendor-produced, so hold it loosely.
+Some of those checks will look familiar, like contract tests and schema validation. Architectural checks are rarer. Fitness functions that run in CI can catch structural decay on each pull request before it reaches main (Mendoza et al., 2021; Bucaioni et al., 2024). What I love about them is that a check passes or fails the same way every time. It doesn't care that the reviewer is fried on a Friday afternoon. That's the same idea behind [wsg-check](https://github.com/ivanoats/wsg-check), the sustainability checker I've been building.
 
-A survey of 415 practitioners found frequent AI users did finish tasks faster, but reported heavier review burden and constant mental load from checking the output (Afroz et al., 2025). The effort moved more than it shrank. In fairness, a preregistered experiment with 151 developers found no significant maintainability penalty from AI-assisted code (Borg et al., 2026).
+AI is great at proposing architectures. It'll sketch three credible designs before lunch. What it doesn't know is your existing platforms, your integration constraints, your security obligations or what your ops team can actually keep running at 2 a.m. AI can speed up architectural exploration, but it can't be accountable for the architecture. Somebody still has to make the call, write down why, and own it. For the expensive, hard-to-reverse choices, decide up front what evidence you need before committing, like a working integration or a proof of concept. For the choices that are easy to undo, go nuts.
 
-Security is where I'd want an engineering manager to slow down. Blain and Noiseux (2026) gave 500 security-critical prompts to seven models and ran the 3,500 results through a formal verification tool. 55.8% had at least one vulnerability, and 1,055 findings were proven exploitable with concrete inputs. No model scored better than a D. Asking explicitly for secure code lowered the rate by only four percentage points in a 50-prompt test. The authors work at the company that built the analysis tool, so weigh it like any vendor benchmark.
-
-In a user study of 47 people, those with an AI assistant wrote less secure code than a control group and were more confident it was secure (Perry et al., 2022). Prompt injection attacks got agentic coding editors to run malicious commands up to 84% of the time (Liu et al., 2025).
-
-Documentation drifts too. AI makes it cheap to produce requirements, design notes and READMEs, but not cheap to keep them true. Generated docs go stale as the code moves, and nobody notices until someone builds on an outdated assumption. The same tools could help here: they're good at comparing a spec, a test suite and the code and pointing out where they disagree.
-
-Agent context files, the AGENTS.md and CLAUDE.md files teams write to brief their tools, rarely mention security. In one study, 75.9% described test procedures and 68.1% described architecture, but only 14.8% said anything about security (Chatlatanagulchai et al., 2025). If you keep one of these files, search it for the word "security." It takes ten seconds.
-
-## What the teams that keep the gains do
-
-Both reviews land on specification-driven development (Alenezi, 2026a; Nguyen & Nguyen, 2026; Farrag, 2026). People own the intent. The intent is written down as a machine-readable spec. The model is free to generate code any way it likes, and deterministic checks sit between generation and production. Only what passes ships.
-
-That raises a question the reviews mostly skip: who owns the spec? Writing a requirement in a machine-readable format doesn't make it correct. Business rules still need a business owner, architectural constraints need someone with authority over the architecture, and security requirements need a security review. AI can help turn those decisions into executable contracts. It shouldn't quietly become the one making them. The more directly a spec drives the code, the more its ownership and sign-off matter.
-
-Some of those checks are familiar, like contract tests and schema validation. Architectural checks are less common. Fitness functions that run in CI can catch structural decay on each pull request before it reaches main (Mendoza et al., 2021; Bucaioni et al., 2024). The point is that a check passes or fails the same way every time. It doesn't depend on a reviewer's attention on a busy Friday. That's the same thinking behind [wsg-check](https://github.com/ivanoats/wsg-check), the sustainability checker I've been building.
-
-AI is good at proposing architectures. It can sketch three credible designs before lunch. What it doesn't know is your existing platforms, your integration constraints, your security obligations or what your operations team can actually run. AI can speed up architectural exploration. It can't take over architectural accountability. Someone still has to make the decision, write down why, and own it. For the expensive, hard-to-reverse choices, it helps to name the evidence you need before committing, such as a working integration, a security check or a proof of concept, and to move freely on the choices that are easy to undo.
-
-The idea I'd borrow first is tiered oversight, from Kang's Governed AI-Assisted Engineering framework. Humans stay in the loop for strategic work, supervise from above for customer-facing work, and let automation with monitoring handle internal changes (Kang, 2026). Not every change needs the same human attention. Giving every change the same review is one way review queues balloon. Kang's claim that this keeps 84–97% of agentic speed comes from modeling, not deployments.
+The idea I'd steal first is tiered oversight, from Kang's Governed AI-Assisted Engineering framework. Humans approve each step of strategic work. They keep an eye on customer-facing work and step in when needed. Internal changes go to automation with monitoring (Kang, 2026). Not every change deserves the same human attention, and giving every change the same review is a great way to grow a monster queue. One caveat: Kang's claim that this keeps most of the speed comes from modeling, not real deployments.
 
 The second review rates how much evidence stands behind each major claim:
 
@@ -133,43 +121,45 @@ The second review rates how much evidence stands behind each major claim:
 | Specification governance reduces erosion and security defects | Moderate (5/10)   |
 | AI helps experienced developers on mature codebases           | Weak (2/10)       |
 
-The claim most vendor pitches lean on is the bottom row, and it's the weakest.
+Look at that bottom row. It's the claim most vendor pitches lean on, and it has the weakest evidence of the bunch.
 
 ## What it means for your role
 
-These are my recommendations, drawn from the findings, not findings themselves.
+These are my opinions, informed by the findings. They aren't findings themselves.
 
-**Software engineers:** the spec is now part of the deliverable, so write specs a machine can check. Your agent context file is a spec too. Put your security and performance requirements in it, along with the business terms your agent keeps getting wrong. Treat a failing check as the system doing its job.
+**Software engineers:** the spec is part of the deliverable now, so write specs a machine can check. Your agent context file counts as a spec too. Put your security and performance requirements in it, plus the business terms your agent keeps getting wrong. When a check fails, that's the system doing its job, not the system being annoying.
 
-**Engineering managers:** expect review load to rise and staff for it, because it lands on your senior people. Map the other teams your work depends on and talk to them before you ramp up, not after their queue fills. Measure time to a validated, supportable outcome, using lead time and change failure rate, rather than merged pull requests. Somebody has to write the specs, ontologies and checks. That's real work.
+**Engineering managers:** expect review load to go up and staff for it, because it lands on your senior people first. Map the other teams your work depends on, and go talk to them before you ramp up, not after their queue is on fire. Measure time to a validated, supportable outcome, using lead time and change failure rate, instead of counting merged pull requests. And somebody has to write the specs and the checks. That's real work, so give it real time.
 
-**Product and program managers:** plan on the 21–26% the trials found for realistic enterprise work, not the 56% from a single bounded task or the 20× from someone else's case study. On a mature codebase, assume little gain until your team has measured one. Add dependent teams' review and approval time to the schedule. Your requirements now feed the pipeline directly, so a vague one can become a wrong implementation built at machine speed.
+**Product and program managers:** plan on the gain of a fifth to a quarter that the trials found for realistic enterprise work. Ignore the headline number from one tiny task, and definitely ignore the dramatic number from someone else's case study. On a mature codebase, assume little gain until your own team has measured one. Add dependent teams' review and approval time to the schedule. Your requirements now feed the pipeline directly, so a fuzzy one can become a wrong implementation built at machine speed.
 
 ## What nobody has measured yet
 
 There are no randomized trials of architectural governance, and almost none at the team or pipeline level on mature codebases. The METR trial comes closest, and it found a slowdown. Long-term data on architecture health is thin and mostly observational (He et al., 2025; Michels et al., 2026).
 
-Nobody has measured the cross-team effect either: what happens to a security, platform or data team's queue when the teams that depend on it adopt AI. Nor has anyone measured the energy cost of generating ten drafts to keep one, at the scale of a whole engineering organization.
+Nobody has measured the cross-team effect either, meaning what happens to a security, platform or data team's queue when the teams that depend on it adopt AI. And nobody has measured the energy cost of generating ten drafts to keep one across a whole engineering organization. As a guy who runs a sustainable web business, that one bugs me.
 
-The questions I'd most like answered: does specification-driven development prevent architectural erosion over a year or more, or only delay it? How much oversight do regulated systems need? And what does all this do to how junior engineers learn the craft?
+Here are the questions I'd most like someone to answer. Does specification-driven development prevent architectural erosion over a year or more, or just delay it? How much oversight do regulated systems need? And, the one I think about most as a former coding instructor, what does all this do to how junior engineers learn the craft?
 
 ## Where I'd start
 
 If I were bringing this to a team this quarter, I'd keep it small:
 
 1. Measure lead time, deployment frequency, change failure rate and review time now, before the tooling changes.
-2. List the teams your work depends on, and ask each about its current queue.
+2. List the teams your work depends on, and ask each one how long its queue is.
 3. Pick one service and write its contract as a machine-readable spec, including the business terms it uses.
 4. Add an architecture fitness check that runs on every pull request.
 5. Tier human oversight by risk, and put security requirements in your agent context files.
 
-Anyone who has sailed a small boat in a building breeze learns that more sail doesn't make you faster on its own. Past a point it lays the boat over. What lets a boat carry more sail is the keel and ballast under the water, the parts nobody photographs. AI is a lot more sail. The specs, the shared vocabulary and the teams you depend on are the keel.
+If you've ever sailed a small boat when the wind starts building, you've learned this one the wet way. More sail doesn't make you faster on its own. Past a point it just lays the boat over and you end up swimming. What lets a boat carry more sail is the keel and ballast under the water, the parts nobody bothers to photograph. AI is a whole lot more sail. Clear specs, and good relationships with the teams you depend on, are the keel.
 
-Getting more code from fewer people was never the hard part. The hard part is building an organization that can make good decisions at the speed AI now allows. That takes clearer requirements, clear ownership, earlier architectural review and faster feedback. Some friction slows teams down for no reason, and it should go. Other friction is what stops an expensive mistake, and it's worth keeping. AI makes building software faster. Engineering discipline is what makes that speed last.
+Getting more code out of fewer people was never the hard part. The hard part is building an organization that can make good decisions at the speed AI now allows, and that starts with knowing who owns each decision. Some friction slows teams down for no good reason, and you should rip it out. Other friction is the thing standing between you and an expensive mistake, and that kind is worth keeping.
+
+If you're working through this on your team, I'd love to hear what's piling up where. Find me on [LinkedIn](https://www.linkedin.com/in/ivanoats/) or [Bluesky](https://bsky.app/profile/ivanstorck.com) and tell me about your queue.
 
 ## How this was reported
 
-The two reviews came from [Consensus](https://consensus.app), an AI research search engine. I checked their figures against the original papers, and the summaries got several details wrong, including who was studied, whether numbers were measured or modeled, and one paper's first author. I've corrected those. I couldn't read Karuppuchamy (2026), He et al. (2025), Afroz et al. (2025), Borg et al. (2026) or Cui et al. (2026) past their paywalls, so those figures are as the review reported them. I added the Decathlon, DORA, CooperBench and three ontology studies myself. Several sources are 2026 preprints that haven't been peer reviewed. Go to the primary paper before you cite a number.
+The two reviews came from [Consensus](https://consensus.app), an AI research search engine. Yes, I used an AI tool to research a post about AI tools, and yes, it made mistakes. When I checked its figures against the original papers, the summaries got several details wrong, including who was studied, whether numbers were measured or modeled, and one paper's first author. I've fixed those. I couldn't get past the paywalls on Karuppuchamy (2026), He et al. (2025), Afroz et al. (2025), Borg et al. (2026) or Cui et al. (2026), so those figures are as the review reported them. I added the Decathlon, DORA, CooperBench and three ontology studies myself. Several sources are 2026 preprints that haven't been peer reviewed yet. Please go to the primary paper before you cite a number. Don't make me the Consensus of your blog post.
 
 ## References
 

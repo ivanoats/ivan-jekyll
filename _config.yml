@@ -14,6 +14,7 @@ author:
   bio: "AI-assisted data pipelines for maps, charts, and media"
   location: "Seattle, WA, USA"
   links:
+    - { label: Bluesky, url: "https://bsky.app/profile/ivanstorck.com", icon: fa-bluesky }
     - { label: LinkedIn, url: "https://www.linkedin.com/in/ivanoats", icon: fa-linkedin }
     - { label: Instagram, url: "https://instagram.com/storckphotos", icon: fa-instagram }
     - { label: GitHub, url: "https://github.com/ivanoats", icon: fa-github }
