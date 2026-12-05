@@ -37,8 +37,14 @@ h1, h2, h3, h4 { line-height: 1.2; text-wrap: balance; }
 h1 { margin: 0 0 1rem; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.035em; }
 h2 { margin: 2em 0 .5em; font-size: 1.55em; letter-spacing: -.02em; }
 h3 { margin-bottom: .35em; }
-a { color: c(accent); text-underline-offset: .18em; }
+a { color: c(accent); text-underline-offset: .15em; text-decoration-thickness: .08em; }
 a:hover { color: c(accent-strong); }
+:where(.author, .post-summary h2, .link-list, .adjacent, .related, .site-footer) a {
+  text-decoration-line: none;
+}
+:where(.author, .post-summary h2, .link-list, .adjacent, .related, .site-footer) a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+}
 :focus-visible { outline: .2rem solid c(focus-ring); outline-offset: .18rem; }
 .skip-link { position: absolute; z-index: 1; left: 1rem; top: -8rem; padding: .6rem; background: c(surface-200); }
 .skip-link:focus { top: .25rem; }
@@ -58,7 +64,8 @@ main { min-width: 0; width: 100%; max-width: 68ch; margin-inline: auto; overflow
 .author { font-size: .95rem; line-height: 1.5; border-top: 1px solid c(border); padding-top: 1.5rem; }
 .author img { display: block; width: 6rem; height: auto; border-radius: 50%; }
 .author h2 { font-size: 1.35rem; margin: .75rem 0 .25rem; }
-.author h2 a { text-decoration: none; color: c(ink); }
+.author h2 a { color: c(ink); }
+.author li a { display: inline-flex; align-items: center; gap: .4em; }
 .author p { margin: .4rem 0; }
 .author ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
 @media (min-width: 56rem) {
