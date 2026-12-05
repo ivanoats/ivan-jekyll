@@ -3,11 +3,10 @@ layout: single
 title: "AI-assisted data pipelines for maps, charts, and media"
 excerpt: "Software architect in Seattle. I build AI-assisted data pipelines for maps, charts, and media, and help software teams adopt AI-assisted development they can trust."
 header:
-  image: /assets/images/ivan-smiling-teaching-1752w.jpg
-  image_description: "Ivan Storck smiling at the front of a classroom while teaching"
-  image_width: 1752w
-  image_mobile: /assets/images/ivan-smiling-teaching-876w.jpg
-  image_mobile_width: 876w
+  randomize: true
+  image: /assets/images/Ivan-Hero-Hurricane-Ridge.jpg
+  image_description: "Ivan Storck smiling at Hurricane Ridge with mountains behind him"
+  image_mobile: /assets/images/Ivan-Hero-Hurricane-Ridge-876w.jpg
 author_profile: true
 ---
 

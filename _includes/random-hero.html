@@ -1,0 +1,23 @@
+<template id="hero-options">
+  {% if page.header.alternates %}
+    {% include page__hero.html image=page.header.image image_mobile=page.header.image_mobile image_description=page.header.image_description %}
+    {% for hero in page.header.alternates %}
+      {% include page__hero.html image=hero.image image_mobile=hero.image_mobile image_description=hero.image_description %}
+    {% endfor %}
+  {% else %}
+    {% for entry in site.data.hero_photos %}
+      {% assign base = '/assets/images/Ivan-Hero-' | append: entry[0] %}
+      {% assign desktop = base | append: '.jpg' %}
+      {% assign mobile = base | append: '-876w.jpg' %}
+      {% assign description = entry[1] %}
+      {% include page__hero.html image=desktop image_mobile=mobile image_description=description %}
+    {% endfor %}
+  {% endif %}
+</template>
+<script>
+  const heroOptions = document.getElementById('hero-options');
+  const pictures = heroOptions.content.children;
+  const selected = pictures[Math.floor(Math.random() * pictures.length)];
+  heroOptions.replaceWith(document.importNode(selected, true));
+</script>
+<noscript>{% include page__hero.html image=page.header.image image_mobile=page.header.image_mobile image_description=page.header.image_description %}</noscript>

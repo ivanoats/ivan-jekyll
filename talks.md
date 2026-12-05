@@ -3,6 +3,10 @@ layout: single
 title: "Talks"
 permalink: /talks/
 excerpt: "Talks by Ivan Storck on open-source maps, nautical charts, and building with AI coding agents."
+header:
+  image: /assets/images/ivan-smiling-teaching-1752w.jpg
+  image_mobile: /assets/images/ivan-smiling-teaching-876w.jpg
+  image_description: "Ivan Storck smiling at the front of a classroom while teaching"
 author_profile: true
 ---
 

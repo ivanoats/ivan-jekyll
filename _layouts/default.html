@@ -20,7 +20,11 @@
       </nav>
     </div>
   </header>
-  {% if page.header.image %}{% include page__hero.html %}{% endif %}
+  {% if page.header.randomize %}
+    {% include random-hero.html %}
+  {% elsif page.header.image %}
+    {% include page__hero.html image=page.header.image image_mobile=page.header.image_mobile image_description=page.header.image_description %}
+  {% endif %}
   <div class="wrap reading-layout">
     <main id="main" tabindex="-1">{{ content }}</main>
     {% if page.author_profile %}{% include author-profile.html %}{% endif %}

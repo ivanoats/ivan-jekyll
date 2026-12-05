@@ -3,6 +3,15 @@ layout: single
 title: "Projects"
 permalink: /projects/
 excerpt: "Open-source maps, charts, and sustainable-web tools by Ivan Storck."
+header:
+  randomize: true
+  alternates:
+    - image: /assets/images/puget-sound-ferry-terrain-1752w.png
+      image_mobile: /assets/images/puget-sound-ferry-terrain-876w.png
+      image_description: "Ferry routes across Puget Sound on a shaded relief map, from Edmonds and Kingston south to Seattle and Vashon Island."
+  image: /assets/images/salish-sea-ferry-map-1752w.png
+  image_mobile: /assets/images/salish-sea-ferry-map-876w.png
+  image_description: "Salish Sea Ferry Map showing routes from Seattle to Bainbridge Island and Bremerton."
 author_profile: true
 ---
 
