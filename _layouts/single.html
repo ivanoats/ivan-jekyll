@@ -1,0 +1,36 @@
+---
+layout: default
+---
+<article>
+  <header>
+    <h1 id="page-title">{{ page.title | markdownify | remove: '<p>' | remove: '</p>' }}</h1>
+    {% if page.date %}
+    <p class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+      {% if page.read_time %} · {% include read-time.html document=page %}{% endif %}
+    </p>
+    {% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+  {% if page.last_modified_at %}<p class="meta">Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: '%B %-d, %Y' }}</time></p>{% endif %}
+  {% if page.tags.size > 0 %}<p class="meta">Tags: {{ page.tags | sort | join: ', ' | escape }}</p>{% endif %}
+  {% if page.categories.size > 0 %}<p class="meta">Categories: {{ page.categories | join: ', ' | escape }}</p>{% endif %}
+  {% if page.share %}{% include social-share.html %}{% endif %}
+  {% if page.previous or page.next %}
+  <nav class="adjacent" aria-label="Adjacent posts">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}" rel="prev">Previous: {{ page.previous.title | escape }}</a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}" rel="next">Next: {{ page.next.title | escape }}</a>{% endif %}
+  </nav>
+  {% endif %}
+</article>
+{% if page.id and page.related and site.related_posts.size > 0 %}
+<section class="related">
+  <h2>You may also enjoy</h2>
+  <ul>
+    {% for post in site.related_posts limit:4 %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+<script defer src="{{ '/assets/js/heading-links.js' | relative_url }}"></script>

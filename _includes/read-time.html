@@ -1,0 +1,4 @@
+{% assign words_per_minute = site.words_per_minute | default: 200 %}
+{% assign words = include.document.content | strip_html | number_of_words %}
+{% assign minutes = words | divided_by: words_per_minute | at_least: 1 %}
+<span><i class="far fa-clock" aria-hidden="true"></i> {% if words < words_per_minute %}Less than 1{% else %}{{ minutes }}{% endif %} minute read</span>

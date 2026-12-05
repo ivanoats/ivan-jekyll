@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<h1 id="page-title">Recent posts{% if paginator.page > 1 %}, page {{ paginator.page }}{% endif %}</h1>
+{{ content }}
+{% for post in paginator.posts %}
+<article class="post-summary">
+  <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+  <p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time>{% if post.read_time %} · {% include read-time.html document=post %}{% endif %}</p>
+  <p>{{ post.excerpt | markdownify | strip_html | truncate: 160 | escape_once }}</p>
+</article>
+{% endfor %}
+{% if paginator.total_pages > 1 %}
+<nav aria-label="Blog pages">
+  <ul class="link-list pagination">
+    {% if paginator.previous_page %}<li><a rel="prev" href="{{ paginator.previous_page_path | relative_url }}">Previous</a></li>{% endif %}
+    {% for number in (1..paginator.total_pages) %}
+    <li>
+      {% if number == paginator.page %}<span aria-current="page">{{ number }}</span>
+      {% else %}{% assign path = site.paginate_path | replace: ':num', number %}{% if number == 1 %}{% assign path = '/blog/' %}{% endif %}
+      <a href="{{ path | relative_url }}" aria-label="Page {{ number }}">{{ number }}</a>{% endif %}
+    </li>
+    {% endfor %}
+    {% if paginator.next_page %}<li><a rel="next" href="{{ paginator.next_page_path | relative_url }}">Next</a></li>{% endif %}
+  </ul>
+</nav>
+{% endif %}

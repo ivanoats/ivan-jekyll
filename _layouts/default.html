@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{ site.locale }}">
+<head>
+  <meta charset="utf-8">
+  {% assign title = page.title | default: site.title | markdownify | strip_html | strip_newlines | strip | escape_once %}
+  <title>{{ title }}{% unless title contains site.title %} - {{ site.title }}{% endunless %}{% if paginator.page > 1 %} - Page {{ paginator.page }}{% endif %}</title>
+  {% include head.html title=title %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ site.logo | relative_url }}" width="44" height="44" alt=""> {{ site.title }}</a>
+      <nav id="site-nav" aria-label="Primary">
+        <ul class="link-list">
+          {% for link in site.data.navigation.main %}
+          <li><a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% elsif paginator and link.url == '/blog/' %} aria-current="location"{% endif %}>{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+  {% if page.header.image %}{% include page__hero.html %}{% endif %}
+  <div class="wrap reading-layout">
+    <main id="main" tabindex="-1">{{ content }}</main>
+    {% if page.author_profile %}{% include author-profile.html %}{% endif %}
+  </div>
+  <footer class="site-footer" id="footer">
+    <div class="wrap">
+      {% include footer/custom.html %}
+      <a href="{{ '/feed.xml' | relative_url }}"><i class="fas fa-square-rss" aria-hidden="true"></i> Feed</a>
+      <p>&copy; {{ site.time | date: '%Y' }} {{ site.author.name }}</p>
+    </div>
+  </footer>
+</body>
+</html>
