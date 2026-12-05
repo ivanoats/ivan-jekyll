@@ -14,11 +14,11 @@ author:
   bio: "AI-assisted data pipelines for maps, charts, and media"
   location: "Seattle, WA, USA"
   links:
-    - { label: Bluesky, url: "https://bsky.app/profile/ivanstorck.com", icon: fa-bluesky }
-    - { label: LinkedIn, url: "https://www.linkedin.com/in/ivanoats", icon: fa-linkedin }
-    - { label: Instagram, url: "https://instagram.com/storckphotos", icon: fa-instagram }
+    - { label: Bluesky, url: "https://bsky.app/profile/ivanstorck.com", icon: fa-bluesky, brand_color: "#1083fe" }
+    - { label: LinkedIn, url: "https://www.linkedin.com/in/ivanoats", icon: fa-linkedin, brand_color: "#007bb6" }
+    - { label: Instagram, url: "https://instagram.com/storckphotos", icon: fa-instagram, brand_color: "#cd3376" }
     - { label: GitHub, url: "https://github.com/ivanoats", icon: fa-github }
-    - { label: Stack Overflow, url: "https://stackoverflow.com/users/394133/ivan", icon: fa-stack-overflow }
+    - { label: Stack Overflow, url: "https://stackoverflow.com/users/394133/ivan", icon: fa-stack-overflow, brand_color: "#fe7a15" }
 
 # Reading Files
 include:

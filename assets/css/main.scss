@@ -65,7 +65,15 @@ main { min-width: 0; width: 100%; max-width: 68ch; margin-inline: auto; overflow
 .author img { display: block; width: 6rem; height: auto; border-radius: 50%; }
 .author h2 { font-size: 1.35rem; margin: .75rem 0 .25rem; }
 .author h2 a { color: c(ink); }
-.author li a { display: inline-flex; align-items: center; gap: .4em; }
+.author li a { display: inline-flex; align-items: center; gap: .4em; color: c(ink); }
+.author li a:is(:hover, :focus-visible) { color: c(accent); }
+
+// Apply each service's brand color to its icon mask. Labels use Verdant ink.
+@media (prefers-contrast: no-preference) {
+  {% for link in site.author.links %}{% if link.brand_color %}
+  .author .{{ link.icon }} { color: {{ link.brand_color }}; }
+  {% endif %}{% endfor %}
+}
 .author p { margin: .4rem 0; }
 .author ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
 @media (min-width: 56rem) {
