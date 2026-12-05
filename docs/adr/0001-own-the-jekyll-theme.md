@@ -1,6 +1,6 @@
 # ADR 0001. Own the Jekyll theme for ivanstorck.com
 
-**Status** Proposed
+**Status** Implemented on the preview branch, pending cutover review.
 
 **Date** 2026-12-04
 

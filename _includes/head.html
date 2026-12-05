@@ -1,31 +1,39 @@
-{% assign locale = include.locale | default: site.locale %}
-<meta charset="utf-8">
-
-{% include seo.html locale=locale %}
-
-{% unless site.atom_feed.hide %}
-  <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
-{% endunless %}
-
-{%- comment %} https://docs.google.com/presentation/d/1rmxwWa9P6_xHqonmh5ONXRS-jPc5XKbnv99Rjkhe04s/present {% endcomment -%}
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<script>
-  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
-  {% if site.enable_copy_code_button -%}
-    window.enable_copy_code_button = true;
-  {%- endif %}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% assign description = page.description | default: page.excerpt | default: site.description | markdownify | strip_html | newline_to_br | strip_newlines | replace: '<br />', ' ' | strip | escape_once %}
+{% assign canonical = page.canonical_url | default: page.url | replace: '/index.html', '/' | absolute_url | escape %}
+<meta name="description" content="{{ description }}">
+<meta name="author" content="{{ site.author.name | escape }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
+<meta property="og:locale" content="{{ site.locale }}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:description" content="{{ description }}">
+{% assign image = page.header.og_image | default: page.header.image | default: page.header.teaser %}
+{% if image %}<meta property="og:image" content="{{ image | absolute_url | escape }}">{% endif %}
+{% if page.header.og_image_alt %}<meta property="og:image:alt" content="{{ page.header.og_image_alt | escape }}">{% endif %}
+{% if page.date %}
+<meta property="article:author" content="{{ site.author.name | escape }}">
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+{% endif %}
+{% if page.last_modified_at %}<meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
+{% if paginator.previous_page %}<link rel="prev" href="{{ paginator.previous_page_path | absolute_url }}">{% endif %}
+{% if paginator.next_page %}<link rel="next" href="{{ paginator.next_page_path | absolute_url }}">{% endif %}
+{% if page.date %}
+{% assign headline = page.title | default: site.title | markdownify | strip_html | strip_newlines | strip %}
+{% assign summary = page.description | default: page.excerpt | default: site.description | markdownify | strip_html | strip_newlines | strip %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ headline | jsonify }},"description":{{ summary | jsonify }},"url":{{ canonical | jsonify }},"datePublished":{{ page.date | date_to_xmlschema | jsonify }}{% if page.last_modified_at %},"dateModified":{{ page.last_modified_at | date_to_xmlschema | jsonify }}{% endif %}{% if image %},"image":{{ image | absolute_url | jsonify }}{% endif %},"author":{"@type":"Person","name":{{ site.author.name | jsonify }},"url":{{ '/' | absolute_url | jsonify }}}}
 </script>
-
-<!-- For all browsers -->
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-{%- comment %} Override: the theme loads Font Awesome (all icons, unpinned) from a CDN here.
-     This site inlines the 15 icons it uses in _sass/_icons.scss instead. {% endcomment %}
+{% endif %}
+{% if page.url == '/' %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":{{ site.author.name | jsonify }},"url":{{ '/' | absolute_url | jsonify }}}
+</script>
+{% endif %}
+<link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title }} Feed">
 <link rel="author" type="text/plain" href="{{ '/humans.txt' | relative_url }}">
 <link rel="help" type="text/plain" href="{{ '/.well-known/security.txt' | relative_url }}">
-
-{% if site.head_scripts %}
-  {% for script in site.head_scripts %}
-    <script src="{{ script | relative_url }}"></script>
-  {% endfor %}
-{% endif %}
+{% include head/custom.html %}
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
