@@ -4,8 +4,10 @@ layout: single
 title: "About Ivan Storck"
 excerpt: "Software architect in Seattle. AI-assisted data pipelines for maps, charts, and media, and 30 years of building on the web."
 header:
-  image: /assets/images/ivan-smiling-teaching-1752w.jpg
-  image_description: "Ivan Storck smiling at the front of a classroom while teaching"
+  randomize: true
+  image: /assets/images/Ivan-Hero-Hurricane-Ridge.jpg
+  image_description: "Ivan Storck smiling at Hurricane Ridge with mountains behind him"
+  image_mobile: /assets/images/Ivan-Hero-Hurricane-Ridge-876w.jpg
 author_profile: true
 ---
 I'm Ivan Storck, a software architect in Seattle. I build data pipelines that get maps, charts, and media from where they are to somewhere useful. Increasingly, AI coding agents do much of the labor, and tests decide what ships.
