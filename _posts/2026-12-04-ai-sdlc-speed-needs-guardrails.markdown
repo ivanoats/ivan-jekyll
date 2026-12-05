@@ -81,7 +81,7 @@ All that output looks like progress, right down to the green build. But a pile o
 
 There's a sneakier cost too. Code written before anyone confirms the intent quietly becomes the decision. Once something works, teams plan around it, and pretty soon the whole schedule assumes it. Questioning it now feels like rework, even though nobody ever approved it in the first place. Cheap code makes "build first, figure it out later" really tempting, but undoing a wrong decision costs just as much as it always did. What AI changes is how easily a decision nobody made turns into a system everybody depends on.
 
-Once writing code is cheap, the slow steps are the ones that check it. Validating requirements, reviewing architecture, integration testing and getting a service ready for production all take the same human time they always did. So the number worth watching is how fast a team reaches an outcome that's been validated and that someone can actually support. How fast it spits out code is the wrong scoreboard.
+Once writing code is cheap, the slow steps are the ones that check it. Validating requirements, reviewing architecture, integration testing and getting a service ready for production still need people paying attention. So the number worth watching is how fast a team reaches an outcome that's been validated and that someone can actually support. How fast it spits out code is the wrong scoreboard.
 
 ## The bill comes later
 
