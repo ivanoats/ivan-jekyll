@@ -15,7 +15,7 @@ tags:
 
 AI coding tools really do make developers faster at writing code. I use them every day and I'm not giving them back. But the evidence that any of this gets software to customers faster is a lot thinner, because typing code was never most of the job.
 
-That's the short version of what I found reading two research reviews that together cover 42 papers on AI across the software development life cycle, published from 2021 to 2026. I added some newer studies on business context and team coordination, because I couldn't help myself. In controlled trials, developers with AI help finished small, well-defined tasks anywhere from a fifth to about half faster. Then one company tracked more than 10,000 developers. They merged about twice as many pull requests and spent nearly twice as long in review, and their organizations shipped no faster. At Decathlon China, coding and testing sped up by roughly a third, and delivery improved by about a tenth.
+That's the short version of what I found reading two research reviews that together cover 42 papers on AI across the software development life cycle, published from 2021 to 2026. I added some newer studies on business context and team coordination to my review, because I couldn't help myself. In controlled trials, developers with AI help finished small, well-defined tasks anywhere from a fifth to about half faster. Then one company tracked more than 10,000 developers. They merged about twice as many pull requests and spent nearly twice as long in review, and their organizations shipped no faster. At Decathlon China, coding and testing sped up by roughly a third, and delivery improved by about a tenth.
 
 So where does the saved time go? It doesn't vanish. It turns into a line somewhere else. It piles up in front of your senior reviewers and at the intake desks of security, platform and data teams. It hides in validation work nobody planned for, and in the gap between what the model knows and what your business actually means. The teams that hang on to the gain do the slow, unglamorous work first. They write down what they intend in a form a machine can check, and they ask the teams downstream whether they can take more work before dumping it on them.
 
@@ -26,7 +26,7 @@ I wrote this for software engineers and engineering managers, and for the produc
   <figcaption>The whole post on one slide, for the skimmers. I see you. Sources: Peng et al. (2023), Paradis et al. (2024), Farrag (2026) citing Faros AI, Gong &amp; Xiao (2026) and Chethan (2026).</figcaption>
 </figure>
 
-## Yes, it's faster. At small stuff.
+## Speed gains are real, but decreasing YoY
 
 Four controlled studies give the best evidence on speed. They don't agree nearly as neatly as the conference keynotes would have you believe:
 
@@ -41,7 +41,7 @@ The pattern is pretty simple. The harder the work, the smaller the gain. That 56
 
 Case studies of AI across the whole delivery pipeline report way bigger numbers, with lead times cut in half and deployments many times more frequent (Karuppuchamy, 2026; Ganapathi, 2025; Beshane, 2026). None of them had randomized controls, and one, a DevSecOps study, covers a single team over two sprints (Gunawan et al., 2026). Two sprints! I read these as a postcard from a well-governed pipeline, not a forecast for yours.
 
-## Engineers were never the bottleneck
+## The bottleneck shifted to validation and other teams
 
 The Decathlon case is a 2026 study from the University of Hong Kong's Centre for AI, Management and Organization. It follows a technology team of about 150 people. Once coding sped up, engineers' time went to "clarifying requirements, attending cross-team coordination meetings, synchronizing dependencies, and waiting for a release." Sound familiar? One person there put it perfectly: "We thought AI would make engineers faster. Instead, it showed us engineers were never the bottleneck" (Gong & Xiao, 2026).
 
@@ -59,7 +59,7 @@ I looked hard for a study that measures this and came up empty. Nobody has publi
 
 The closest evidence comes from a very different kind of team. You might think the fix for coordination costs is to hand more of the work to AI agents. That only works if the agents coordinate well with each other, and right now they don't. In Stanford's CooperBench, coding agents paired up to share a task did noticeably worse than agents working alone, and letting them message each other barely helped (Khatua et al., 2026). Turns out group projects are hard for robots too.
 
-## The model doesn't know what an "order" is
+## Ontology helps AI agents with business context
 
 The third gap is meaning. A model can write you a function that updates an order in about four seconds. It has no idea what your company counts as an order, or who has to approve a refund. Some recent studies test what happens when you hand that knowledge to an AI agent in a structured form, an ontology or knowledge graph, and check its work against it.
 

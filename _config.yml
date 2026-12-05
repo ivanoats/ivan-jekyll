@@ -102,6 +102,10 @@ author:
   avatar: "/assets/images/ivan-avatar-320.webp"
   bio: "AI-assisted data pipelines for maps, charts, and media"
   location: "Seattle, WA, USA"
+  links:
+    - label: "Bluesky"
+      icon: "fab fa-fw fa-bluesky"
+      url: "https://bsky.app/profile/ivanstorck.com"
   email: "ivan@ivanstorck.com"
   uri:
   bitbucket:
