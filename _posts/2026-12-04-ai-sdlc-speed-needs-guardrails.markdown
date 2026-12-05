@@ -95,7 +95,7 @@ Security is where I'd want an engineering manager to tap the brakes. Blain and N
 
 In a small user study, people with an AI assistant wrote less secure code than a control group and felt more confident that it was secure (Perry et al., 2022). That's the worst possible combination. Prompt injection attacks got agentic coding editors to run malicious commands in most attempts (Liu et al., 2025).
 
-Documentation rots too. AI makes design notes cheap to write and exactly as expensive to keep true as they ever were. Generated docs go stale as the code moves, and nobody notices until someone builds on an outdated assumption. The silver lining is that the same tools are good at comparing a spec, a test suite and the code and pointing out where they disagree. Put them to work on that.
+Documentation rots too. AI makes design notes cheap to write, but they still need someone to keep them true. Generated docs go stale as the code moves, and nobody notices until someone builds on an outdated assumption. The silver lining is that the same tools are good at comparing a spec, a test suite and the code and pointing out where they disagree. Put them to work on that.
 
 Agent context files, the AGENTS.md and CLAUDE.md files teams write to brief their tools, rarely mention security. In one study, most of these files explained how to run the tests and how the code was organized. Only about one in seven said anything about security at all (Chatlatanagulchai et al., 2025). Here's a fun homework assignment. If you keep one of these files, search it for the word "security." It takes ten seconds, and I'll wait.
 

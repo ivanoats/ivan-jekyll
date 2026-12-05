@@ -50,3 +50,7 @@ A few non-obvious things that aren't visible from directory structure alone:
 
 - `.rubocop.yml` is absent; rubocop runs with defaults. The only Ruby in-tree is the `Rakefile` — keep it warning-free when touching it.
 - New blog posts go in `_posts/YYYY-MM-DD-slug.markdown` with front matter following existing examples.
+
+## Writing posts
+
+Anything published under Ivan's name (posts, the about page, READMEs) follows the voice guide in `.claude/skills/ivan-voice/SKILL.md`. Claude Code loads it as the `ivan-voice` skill. Other agents should read it before drafting or editing prose. Its hard rules: no em dashes, no rhetorical lists of three, plain comparisons instead of exact stats in prose, and never name Ivan's employer.
