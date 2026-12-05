@@ -26,7 +26,7 @@ This post is for software engineers, engineering managers, and the product and p
   <figcaption>The post on one slide. Sources: Peng et al. (2023), Paradis et al. (2024), Farrag (2026) citing Faros AI, Gong &amp; Xiao (2026) and Chethan (2026).</figcaption>
 </figure>
 
-## The speed gains are real, and narrow
+## Speed gains are real, but decreasing YoY
 
 Four controlled studies give the strongest evidence on speed. They don't agree as neatly as headlines suggest:
 
@@ -41,7 +41,7 @@ The pattern is that the gain shrinks as the work gets harder. The 56% figure tha
 
 Case studies of AI across the whole delivery pipeline report far bigger numbers, with lead times cut in half and deployments many times more frequent (Karuppuchamy, 2026; Ganapathi, 2025; Beshane, 2026). None had randomized controls, and one, a DevSecOps study, covers a single team over two sprints (Gunawan et al., 2026). I read them as what a well-governed pipeline might achieve, not what a team should expect.
 
-## The bottleneck wasn't where we thought
+## The bottleneck shifted to validation and other teams
 
 The Decathlon case, a 2026 study from the University of Hong Kong's Centre for AI, Management and Organization, follows a technology team of about 150 people. Once coding sped up, engineers' time went to "clarifying requirements, attending cross-team coordination meetings, synchronizing dependencies, and waiting for a release." One person there summed it up: "We thought AI would make engineers faster. Instead, it showed us engineers were never the bottleneck" (Gong & Xiao, 2026).
 
@@ -59,7 +59,7 @@ I couldn't find a study that measures this directly. Nobody has published data o
 
 The nearest evidence comes from a different kind of team. If the answer to coordination costs were to hand more of the work to AI agents, the agents would need to coordinate well with each other. They don't, yet. In Stanford's CooperBench, coding agents paired up to share a task did noticeably worse than agents working alone, and letting them message each other barely helped (Khatua et al., 2026). Coordination stays hard whoever does the work.
 
-## The business context the model doesn't have
+## Ontology helps AI agents with business context
 
 The third gap is meaning. A model can write a function to update an order. It doesn't know what your company counts as an order, or who has to approve a refund. Recent studies test what happens when you hand that knowledge to an AI agent in structured form, as an ontology or knowledge graph, and check its output against it.
 
