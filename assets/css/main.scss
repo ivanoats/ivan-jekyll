@@ -95,8 +95,11 @@ pre { overflow: auto; padding: 1rem; border: 1px solid c(border); }
   .s, .s1, .s2, .ss, .sr { color: c(positive); }
   .nf, .nb, .nc, .mi, .nn { color: c(info); }
 }
-.heading-link { font-size: .7em; opacity: 0; text-decoration: none; }
-:is(h1,h2,h3,h4,h5,h6):hover .heading-link, .heading-link:focus-visible { opacity: 1; }
+.heading-link { font-size: .7em; text-decoration: none; }
+@media (hover: hover) {
+  .heading-link { opacity: 0; }
+  :is(h1,h2,h3,h4,h5,h6):hover .heading-link, .heading-link:focus-visible { opacity: 1; }
+}
 .post-summary, .share, .adjacent, .related { padding-block: 1.25rem; border-top: 1px solid c(border); }
 .post-summary h2, .share h2, .related h2 { margin: 0; }
 .post-summary p { margin: .45rem 0 0; }
