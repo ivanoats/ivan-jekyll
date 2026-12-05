@@ -6,4 +6,4 @@ This site is my personal homepage on the web, with a biography and blog posts. I
 ## Built with
 
 - [Jekyll](https://jekyllrb.com) - static site generator
-- [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/) - theme
+- Site-local Liquid layouts and Sass, styled with [Verdant](https://verdant-design.org)

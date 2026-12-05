@@ -1,15 +1,7 @@
 // Generates the Sass side of the Verdant design system for this Jekyll site.
 //
-// Verdant ships as a PandaCSS preset, but this site is styled with Sass on
-// top of minimal-mistakes, so instead of running Panda we read the preset's
-// token and theme modules and write them out as:
-//
-//   _sass/verdant/_tokens.scss       Sass variables (light values, for the
-//                                    theme's colour maths) and mixins that
-//                                    emit Verdant's --colors-* custom
-//                                    properties for light, dark and the
-//                                    prefers-contrast: more sets.
-//   assets/js/verdant-theme-toggle.js The package's System/Light/Dark runtime.
+// Read the PandaCSS preset directly for our Sass theme. Generate typography,
+// spacing, radii and color-mode mixins, and copy the theme preference script.
 //
 // Both outputs are committed so `bundle exec jekyll serve` works without
 // Node; the Netlify build reruns this so they always match the installed
@@ -28,8 +20,6 @@ const require = createRequire(import.meta.url)
 const pkgDir = dirname(require.resolve('@sustainablewebsites/verdant-design/theme'))
 const { version } = JSON.parse(readFileSync(join(pkgDir, '..', 'package.json'), 'utf8'))
 
-// surface.100 -> surface-100, accent.ink -> accent-ink, focusRing -> focus-ring
-const sassName = (name) => themeVarName(name).replace(/^--colors-/, '')
 const kebab = (key) => String(key).replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
 
 const scalar = (prefix, tokens) =>
@@ -55,11 +45,6 @@ const scss = [
   '// Spacing and radii',
   ...scalar('space', spacingTokens),
   ...scalar('radius', radiiTokens),
-  '',
-  '// Light values as plain Sass colours, for minimal-mistakes variables that',
-  '// feed colour functions at compile time. Runtime styling should use the',
-  '// custom properties below so it follows the active theme.',
-  ...Object.entries(themeTokens).map(([key, value]) => `$verdant-${sassName(key)}: ${value.light};`),
   '',
   ...varsMixin('verdant-colors-light', themeTokens, 'light'),
   '',

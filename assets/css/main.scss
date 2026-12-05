@@ -1,532 +1,125 @@
 ---
-# Front matter marker so Jekyll processes this file through the Sass converter.
-# This file overrides the theme's default assets/css/main.scss entry point.
-search: false
 ---
+@use "verdant/tokens" as v;
+@use "icons";
 
-/* ==========================================================================
-   Verdant skin — minimal-mistakes themed with the Verdant design system
-   https://github.com/ivanoats/verdant-wsg-demo
-
-   Tokens come from @sustainablewebsites/verdant-design via the generated
-   _sass/verdant/_tokens.scss (run `npm run verdant`; never edit it by hand).
-
-   Colours are Verdant's --colors-* custom properties, so one set of rules
-   below covers every theme:
-     - light by default, dark under prefers-color-scheme: dark
-     - an explicit Light/Dark choice via html[data-theme-override], set by
-       assets/js/verdant-theme-toggle.js from the footer's theme control
-     - stronger values under prefers-contrast: more
-   ========================================================================== */
-
-@use "sass:meta";
-@use "verdant/tokens" as *;
-
-@function c($name) {
-  @return var(--colors-#{$name});
-}
-
-/* ---- Variable overrides (must come BEFORE the theme import) ---- */
-
-// Verdant uses system stacks only: no web fonts.
-$sans-serif: $verdant-font-sans;
-$monospace: $verdant-font-mono;
-$global-font-family: $sans-serif;
-$header-font-family: $sans-serif;
-$caption-font-family: $sans-serif;
-
-// Light values, for the parts of the theme that do colour maths at compile
-// time. Everything visible is re-pointed at the custom properties below.
-$text-color: $verdant-ink;
-$muted-text-color: $verdant-ink-muted;
-$border-color: $verdant-border;
-$background-color: $verdant-surface-100;
-$code-background-color: $verdant-surface-200;
-$form-background-color: $verdant-surface-200;
-$footer-background-color: $verdant-surface-200;
-
-$primary-color: $verdant-accent;
-$success-color: $verdant-positive;
-$info-color: $verdant-info;
-$warning-color: $verdant-warning;
-$danger-color: $verdant-critical;
-$focus-color: $verdant-focus-ring;
-
-$link-color: $verdant-accent;
-$link-color-hover: $verdant-accent-strong;
-$link-color-visited: $verdant-accent;
-
-$masthead-link-color: $verdant-ink;
-$masthead-link-color-hover: $verdant-accent;
-$navicon-link-color-hover: $verdant-accent;
-
-$border-radius: $verdant-radius-sm;
-
-/* ---- Theme import ---- */
-
-// Minimal Mistakes 4.x shares variables and mixins across the skin and theme.
-// Keep these imports together until the gem exposes a Sass module API.
-@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
-@import "minimal-mistakes";
-
-/* ---- Theme contract ---- */
+@function c($token) { @return var(--colors-#{$token}); }
 
 :root {
   color-scheme: light dark;
-  @include verdant-colors-light;
+  @include v.verdant-colors-light;
 }
-
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme-override]) {
-    @include verdant-colors-dark;
-  }
+  html:not([data-theme-override]) { @include v.verdant-colors-dark; }
 }
-
-html[data-theme-override="light"] {
-  @include verdant-colors-light;
-}
-
+html[data-theme-override="light"] { color-scheme: light; }
 html[data-theme-override="dark"] {
-  @include verdant-colors-dark;
+  color-scheme: dark;
+  @include v.verdant-colors-dark;
 }
-
-html[data-theme-resolved="light"] { color-scheme: light; }
-html[data-theme-resolved="dark"] { color-scheme: dark; }
-
 @media (prefers-contrast: more) {
-  html:not([data-theme-override]),
-  html[data-theme-override="light"] {
-    @include verdant-colors-high-contrast-light;
-  }
-
-  html[data-theme-override="dark"] {
-    @include verdant-colors-high-contrast-dark;
-  }
-
-  .btn,
-  .notice,
-  .page__taxonomy-item,
-  .theme-pref__option,
-  input,
-  textarea,
-  select {
-    border-width: 2px;
-  }
-
-  :focus-visible { outline-width: 3px; }
-
-  a { text-decoration-thickness: 0.12em; }
+  :root { @include v.verdant-colors-high-contrast-light; }
+  html[data-theme-override="dark"] { @include v.verdant-colors-high-contrast-dark; }
 }
-
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
-  html:not([data-theme-override]) {
-    @include verdant-colors-high-contrast-dark;
-  }
+  html:not([data-theme-override]) { @include v.verdant-colors-high-contrast-dark; }
 }
 
-/* ---- Base ---- */
-
-html,
+* { box-sizing: border-box; }
 body {
-  background-color: c(surface-100);
-  color: c(ink);
-}
-
-h1, h2, h3, h4, h5, h6,
-.page__title,
-.page__title a,
-.archive__item-title,
-.archive__item-title a,
-.site-title,
-.masthead .site-title {
-  color: c(ink);
-  letter-spacing: -0.01em;
-  font-weight: 600;
-}
-
-h1 { font-weight: 700; letter-spacing: -0.02em; }
-
-.page__content,
-.page__content p,
-.page__content li,
-.page__content dl,
-.archive__item-excerpt,
-.author__bio,
-.sidebar,
-.sidebar p,
-.sidebar li,
-.author__content,
-.author__name,
-.author__name a {
-  color: c(ink);
-}
-
-.page__meta,
-.page__date,
-.archive__subtitle,
-.archive__item-excerpt,
-.page__taxonomy-item,
-.author__bio,
-figcaption,
-.small,
-small {
-  color: c(ink-muted);
-}
-
-a {
-  color: c(accent);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-  text-decoration-thickness: 0.08em;
-}
-
-a:visited { color: c(accent); }
-
-a:hover,
-a:active { color: c(accent-strong); }
-
-// Headline links and nav read as UI, not prose: no underline until hover.
-.page__title a,
-.archive__item-title a,
-.site-title,
-.greedy-nav a,
-.page__taxonomy-item,
-.author__urls a,
-.social-icons a,
-.btn,
-.header-link {
-  text-decoration: none;
-}
-
-:focus-visible {
-  outline: 2px solid c(focus-ring);
-  outline-offset: 2px;
-}
-
-// The theme's %tab-focus draws a thin dotted outline; Verdant uses one ring.
-a:focus,
-button:focus,
-input:focus {
-  outline: none;
-}
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible {
-  outline: 2px solid c(focus-ring);
-  outline-offset: 2px;
-}
-
-hr,
-.page__share,
-.page__related,
-.comment:not(:last-child) {
-  border-color: c(border);
-}
-
-.page__content h2 {
-  border-bottom-color: c(border);
-}
-
-// Heading permalink anchor — theme-bug override.
-// The theme's _page.scss emits .header-link styles inside .page__content
-// h1-h6, intended to be opacity:0 by default and opacity:1 on heading hover.
-// But the compiled CSS also includes a bare `.header-link` selector in both
-// rule lists (Sass compiler artifact), and since both have specificity (0,1,0)
-// and the hover-state rule comes later, the bare .header-link resolves to
-// opacity:1 always. Result: the chain-link icon is visible next to every
-// heading instead of only on hover. Override with higher specificity.
-.page__content h1 .header-link,
-.page__content h2 .header-link,
-.page__content h3 .header-link,
-.page__content h4 .header-link,
-.page__content h5 .header-link,
-.page__content h6 .header-link {
-  opacity: 0;
-}
-.page__content h1:hover .header-link,
-.page__content h2:hover .header-link,
-.page__content h3:hover .header-link,
-.page__content h4:hover .header-link,
-.page__content h5:hover .header-link,
-.page__content h6:hover .header-link,
-.page__content .header-link:focus-visible {
-  opacity: 1;
-}
-
-/* ---- Masthead ---- */
-
-.masthead {
-  background-color: c(surface-100);
-  border-bottom: 1px solid c(border);
-}
-
-.greedy-nav {
+  margin: 0;
   background: c(surface-100);
-}
-
-.greedy-nav a,
-.greedy-nav button {
   color: c(ink);
+  font: 1.125rem/1.65 v.$verdant-font-sans;
+}
+.wrap { width: min(100% - 2rem, 74rem); margin-inline: auto; }
+h1, h2, h3, h4 { line-height: 1.2; text-wrap: balance; }
+h1 { margin: 0 0 1rem; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.035em; }
+h2 { margin: 2em 0 .5em; font-size: 1.55em; letter-spacing: -.02em; }
+h3 { margin-bottom: .35em; }
+a { color: c(accent); text-underline-offset: .18em; }
+a:hover { color: c(accent-strong); }
+:focus-visible { outline: .2rem solid c(focus-ring); outline-offset: .18rem; }
+.skip-link { position: absolute; z-index: 1; left: 1rem; top: -8rem; padding: .6rem; background: c(surface-200); }
+.skip-link:focus { top: .25rem; }
+
+.masthead { border-bottom: 1px solid c(border); }
+.masthead-inner, .brand, .link-list { display: flex; align-items: center; flex-wrap: wrap; }
+.masthead-inner { justify-content: space-between; gap: .25rem 2rem; padding-block: .6rem; }
+.brand { gap: .5rem; font-weight: 700; }
+.link-list { list-style: none; margin: 0; padding: 0; gap: 0 1rem; }
+.masthead a { color: c(ink); text-decoration: none; }
+.masthead a:hover, .masthead [aria-current] { color: c(accent); text-decoration: underline; }
+.link-list a, .pagination span { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; }
+.masthead nav { font-size: 1rem; }
+.page__hero-image { display: block; width: 100%; height: auto; max-height: 26rem; object-fit: cover; }
+.reading-layout { display: grid; gap: 2.5rem; padding-block: clamp(2rem, 5vw, 4rem); }
+main { min-width: 0; width: 100%; max-width: 68ch; margin-inline: auto; overflow-wrap: break-word; }
+.author { font-size: .95rem; line-height: 1.5; border-top: 1px solid c(border); padding-top: 1.5rem; }
+.author img { display: block; width: 6rem; height: auto; border-radius: 50%; }
+.author h2 { font-size: 1.35rem; margin: .75rem 0 .25rem; }
+.author h2 a { text-decoration: none; color: c(ink); }
+.author p { margin: .4rem 0; }
+.author ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+@media (min-width: 56rem) {
+  .reading-layout { grid-template-columns: minmax(10rem, 13rem) minmax(0, 68ch); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  main { grid-area: 1 / 2; }
+  .author { grid-area: 1 / 1; border: 0; padding: 0; }
+  .author ul { display: grid; }
+  .author img { width: 7rem; }
 }
 
-.greedy-nav a:hover,
-.greedy-nav .visible-links a:hover {
-  color: c(accent);
+.prose img, .prose video { max-width: 100%; height: auto; }
+.prose iframe, .prose div { max-width: 100%; }
+.prose iframe[src*="youtube.com/embed"] { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+figure { margin: 2rem 0; }
+figure img { display: block; }
+figure.half { display: grid; gap: .5rem; }
+@media (min-width: 40rem) {
+  figure.half { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  figure.half figcaption { grid-column: 1 / -1; }
 }
-
-.greedy-nav .visible-links a:before {
-  background: c(accent);
+figcaption, .meta { color: c(ink-muted); font-size: .9rem; }
+figcaption { margin-top: .4rem; }
+hr { border: 0; border-top: 1px solid c(border); }
+blockquote, .notice--info { border-inline-start: .25rem solid c(info); margin-inline: 0; padding: .75rem 1rem; background: c(surface-200); }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+th, td { padding: .5rem; border: 1px solid c(border); text-align: start; }
+pre, code { font-family: v.$verdant-font-mono; font-size: .94em; }
+code, pre { background: c(surface-200); border-radius: v.$verdant-radius-sm; }
+:not(pre) > code { padding: .1em .25em; }
+pre { overflow: auto; padding: 1rem; border: 1px solid c(border); }
+.highlight {
+  .c, .c1, .cm { color: c(ink-muted); font-style: italic; }
+  .k, .kd, .kn, .kr, .kc, .kt { color: c(accent); font-weight: bold; }
+  .s, .s1, .s2, .ss, .sr { color: c(positive); }
+  .nf, .nb, .nc, .mi, .nn { color: c(info); }
 }
+.heading-link { font-size: .7em; opacity: 0; text-decoration: none; }
+:is(h1,h2,h3,h4,h5,h6):hover .heading-link, .heading-link:focus-visible { opacity: 1; }
+.post-summary, .share, .adjacent, .related { padding-block: 1.25rem; border-top: 1px solid c(border); }
+.post-summary h2, .share h2, .related h2 { margin: 0; }
+.post-summary p { margin: .45rem 0 0; }
+.share h2, .related h2 { font-size: 1.2rem; }
+.adjacent { display: grid; gap: .6rem; }
+.pagination { gap: .3rem; margin-top: 1rem; }
+.pagination a, .pagination span { padding: .25em .7em; }
+.pagination [aria-current] { background: c(accent); color: c(accent-ink); border-radius: v.$verdant-radius-sm; }
 
-.greedy-nav .hidden-links {
-  background: c(surface-200);
-  border-color: c(border);
-}
-.greedy-nav .hidden-links::before { border-color: c(border) transparent; }
-.greedy-nav .hidden-links::after { border-color: c(surface-200) transparent; }
-.greedy-nav .hidden-links a { color: c(ink); }
-.greedy-nav .hidden-links a:hover { color: c(accent); background: c(surface-100); }
-
-.navicon,
-.navicon::before,
-.navicon::after {
-  background: c(ink);
-}
-
-.site-logo img {
-  max-height: 2.75rem;
-}
-
-/* ---- Sidebar / author ---- */
-
-// The theme fades the sidebar to 75% until hover, which drops it below the
-// contrast Verdant's tokens are verified for.
-.sidebar,
-.sidebar:hover {
-  opacity: 1;
-}
-
-// Below $large the author links are a dropdown; from $large they sit inline.
-.author__urls {
-  background: c(surface-200);
-  border-color: c(border);
-  border-radius: $verdant-radius-md;
-
-  @include breakpoint($large) {
-    background: transparent;
-  }
-}
-.author__urls::before { border-color: c(border) transparent; }
-.author__urls::after { border-color: c(surface-200) transparent; }
-.author__urls a,
-.author__urls-wrapper button {
-  color: c(ink);
-}
-
-.author__urls-wrapper .btn--inverse {
-  background-color: c(surface-200);
-  border-color: c(border-control);
-  color: c(ink);
-}
-
-/* ---- Taxonomy, pagination ---- */
-
-.page__taxonomy-item {
-  border-color: c(border);
-  border-radius: $verdant-radius-full;
-  color: c(ink-muted);
-}
-
-.page__taxonomy-item:hover {
-  border-color: c(accent);
-  color: c(accent);
-}
-
-.pagination--pager,
-.pagination li a {
-  background: c(surface-200);
-  border-color: c(border);
-  color: c(ink);
-}
-
-.pagination li a:hover {
-  color: c(accent);
-}
-
-.pagination li a.current,
-.pagination li a.current:hover {
-  background: c(accent);
-  border-color: c(accent);
-  color: c(accent-ink);
-}
-
-/* ---- Buttons (Verdant button recipe) ---- */
-
-.btn {
-  min-height: 44px;
-  padding: $verdant-space-2 $verdant-space-4;
-  border-radius: $verdant-radius-md;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.btn--primary,
-.btn--primary:visited {
-  background-color: c(accent);
-  border: 1px solid transparent;
-  color: c(accent-ink);
-}
-
-.btn--primary:hover {
-  background-color: c(accent-strong);
-  color: c(accent-ink);
-}
-
-/* ---- Notices: raised surface with a status-colour rule ---- */
-
-.notice,
-.notice--primary,
-.notice--info,
-.notice--warning,
-.notice--success,
-.notice--danger {
-  background-color: c(surface-200);
-  color: c(ink);
-  border: 1px solid c(border);
-  border-left-width: 4px;
-  border-radius: $verdant-radius-md;
-  box-shadow: none;
-
-  a { color: c(accent); }
-}
-
-.notice,
-.notice--primary { border-left-color: c(accent); }
-.notice--info { border-left-color: c(info); }
-.notice--warning { border-left-color: c(warning); }
-.notice--success { border-left-color: c(positive); }
-.notice--danger { border-left-color: c(critical); }
-
-/* ---- Code ---- */
-
-.page__content :not(pre) > code,
-p > code,
-li > code {
-  background-color: c(surface-200);
-  border: 1px solid c(border);
-  border-radius: $verdant-radius-sm;
-  color: c(ink);
-}
-
-/* ---- Forms ---- */
-
-input,
-textarea,
-select {
-  background-color: c(surface-200);
-  border: 1px solid c(border-control);
-  border-radius: $verdant-radius-sm;
-  color: c(ink);
-}
-
-::placeholder {
-  color: c(ink-placeholder);
-  opacity: 1;
-}
-
-/* ---- Footer ---- */
-
-.page__footer {
-  background-color: c(surface-200);
-  border-top: 1px solid c(border);
-  color: c(ink-muted);
-}
-
-.page__footer a,
-.page__footer a:visited {
-  color: c(ink-muted);
-}
-
-.page__footer a:hover {
-  color: c(accent);
-}
-
-.page__footer-copyright {
-  color: c(ink-muted);
-}
-
-/* ---- Theme preference (footer) ---- */
-
-.theme-pref {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: $verdant-space-2;
-  margin: 0 0 $verdant-space-4;
-  padding: 0;
-  border: 0;
-}
-
-.theme-pref__legend {
-  float: left; // keeps the legend inline with the options inside a flex fieldset
-  margin: 0 $verdant-space-1 0 0;
-  padding: 0;
-  font-size: $verdant-font-size-label;
-  line-height: $verdant-line-height-label;
-  font-weight: 600;
-  color: c(ink-muted);
-}
-
+.site-footer { border-top: 1px solid c(border); background: c(surface-200); padding-block: 2rem; font-size: .95rem; }
+.site-footer p { margin: .5rem 0 0; }
+.theme-pref { display: none; border: 0; margin: 0 0 1rem; padding: 0; }
+html[data-theme-resolved] .theme-pref { display: block; }
+.theme-pref legend { font-weight: 600; }
 .theme-pref__option {
   display: inline-flex;
   align-items: center;
-  gap: $verdant-space-2;
+  gap: .4em;
   min-height: 44px;
-  padding: 0 $verdant-space-3;
-  border: 1px solid c(border);
-  border-radius: $verdant-radius-full;
-  background: c(surface-100);
-  color: c(ink);
-  font-size: $verdant-font-size-label;
-  line-height: $verdant-line-height-label;
-  font-weight: 600;
+  margin: .3rem .25rem 0 0;
+  padding: .35em .8em;
+  border: 1px solid c(border-control);
+  border-radius: v.$verdant-radius-full;
   cursor: pointer;
 }
-
-.theme-pref__option:has(input:checked) {
-  border-color: c(accent);
-}
-
-.theme-pref__option input {
-  margin: 0;
-  accent-color: c(accent);
-}
-
-/* ---- Motion ---- */
-
-// Verdant gates motion behind prefers-reduced-motion: no-preference; the
-// theme's transitions predate that, so switch them off for people who ask.
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* ---- Author avatar ---- */
-
-// _includes/author-profile.html gives the avatar width/height attributes (320x320) to
-// reserve space; the theme caps the width, so let the height follow.
-.author__avatar img {
-  height: auto;
-}
-
-/* ---- Icons ---- */
-
-// Self-hosted Font Awesome subset; replaces the CDN stylesheet (see _sass/_icons.scss).
-@include meta.load-css("icons");
+.theme-pref__option input { margin: 0; accent-color: c(accent); }

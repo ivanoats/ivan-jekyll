@@ -12,8 +12,6 @@ source 'https://rubygems.org'
 # Happy Jekylling!
 gem 'jekyll', '>= 4.3.3'
 
-gem 'minimal-mistakes-jekyll', '>= 4.26.2'
-
 gem 'jemoji', '>= 0.13.0'
 
 # speed up parsing
@@ -22,7 +20,9 @@ gem 'liquid-c'
 # If you have any plugins, put them here!
 group :jekyll_plugins do
   gem 'jekyll-feed', '~> 0.18'
-  gem 'jekyll-include-cache', '>= 0.2.1'
+  gem 'jekyll-gist'
+  gem 'jekyll-paginate'
+  gem 'jekyll-sitemap'
   gem 'jekyll-purgecss'
   #  gem 'jekyll-responsive-image'
 end

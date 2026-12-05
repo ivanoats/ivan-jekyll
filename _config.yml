@@ -1,130 +1,23 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your whole blog, values
-# which you are expected to set up once and rarely edit after that. If you find
-# yourself editing this file very often, consider using Jekyll's data files
-# feature for the data you need to update frequently.
-#
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# 'bundle exec jekyll serve'. If you change this file, please restart the server process.
-
-# Site settings
-# These are used to personalize your new site. If you look in the HTML files,
-# you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
-# You can create any custom variable you would like, and they will be accessible
-# in the templates via {{ site.myvariable }}.
-bluesky_username: ivanstorck.com
-github_username: ivanoats
-
-# Build settings
-theme: minimal-mistakes-jekyll
-logo: /assets/images/icon-192.png
-# minimal_mistakes_skin: "default"  # visual overrides live in assets/css/main.scss
-
-#############################################################
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your entire site, values
-# which you are expected to set up once and rarely need to edit after that.
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# `jekyll serve`. If you change this file, please restart the server process.
-
-# Site Settings
-locale: "en"
 title: "Ivan Storck"
-title_separator: "-"
 name: "Ivan Storck"
+locale: en
 description: "Software architect in Seattle. AI-assisted data pipelines for maps, charts, and media."
-url: "https://www.ivanstorck.com" # the base hostname & protocol for your site, e.g. http://example.com
-baseurl: # the subpath of your site, e.g. "/blog"
-repository: "ivanoats/ivan-jekyll" # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
-teaser: # path of fallback teaser image, e.g. "/assets/images/500x300.png"
-# breadcrumbs            : false # true, false (default)
+url: "https://www.ivanstorck.com"
+baseurl: ""
+logo: /assets/images/icon-192.png
 words_per_minute: 200
-comments:
-  provider: # false (default), "disqus", "discourse", "facebook", "google-plus", "staticman", "custom"
-  disqus:
-    shortname: # https://help.disqus.com/customer/portal/articles/466208-what-s-a-shortname-
-  discourse:
-    server: # https://meta.discourse.org/t/embedding-discourse-comments-via-javascript/31963 , e.g.: meta.discourse.org
-  facebook:
-    # https://developers.facebook.com/docs/plugins/comments
-    appid:
-    num_posts: # 5 (default)
-    colorscheme: # "light" (default), "dark"
-staticman:
-  allowedFields: ["name", "email", "url", "message"]
-  branch: "master"
-  commitMessage: "New comment."
-  filename: comment-{@timestamp}
-  format: "yml"
-  moderation: true
-  path: "docs/_data/comments/{options.slug}" # "/_data/comments/{options.slug}" (default)
-  requiredFields: ["name", "email", "message"]
-  transforms:
-    email: "md5"
-  generatedFields:
-    date:
-      type: "date"
-      options:
-        format: "iso8601" # "iso8601" (default), "timestamp-seconds", "timestamp-milliseconds"
-atom_feed:
-  path: # blank (default) uses feed.xml
 
-# SEO Related
-google_site_verification:
-bing_site_verification:
-alexa_site_verification:
-yandex_site_verification:
-
-# Social Sharing — X/Twitter metadata intentionally omitted.
-# Open Graph (og:*) tags are still emitted by the theme and are read by
-# Facebook, LinkedIn, iMessage, Slack, Discord, Mastodon, Bluesky, etc.
-facebook:
-  username: ivanoats
-  app_id:
-  publisher:
-og_image: # Open Graph/Twitter default site image
-# For specifying social profiles
-# - https://developers.google.com/structured-data/customize/social-profiles
-social:
-  type: Person # Person or Organization (defaults to Person)
-  name: # If the user or organization name differs from the site's name
-  links: # An array of links to social media profiles
-
-# Analytics — GA4 tag is injected via _includes/head/custom.html (G-JHRSYNPYSF).
-# The theme's analytics block was configured for Universal Analytics (UA-*),
-# which Google shut down in July 2023, so it is intentionally not set here.
-
-# Site Author
 author:
   name: "Ivan Storck"
+  email: "ivan@ivanstorck.com"
   avatar: "/assets/images/ivan-avatar-320.webp"
   bio: "AI-assisted data pipelines for maps, charts, and media"
   location: "Seattle, WA, USA"
-  email: "ivan@ivanstorck.com"
-  uri:
-  bitbucket:
-  codepen:
-  dribbble:
-  flickr:
-  facebook:
-  foursquare:
-  github: "ivanoats"
-  google_plus:
-  keybase:
-  instagram: "storckphotos"
-  lastfm:
-  linkedin: "ivanoats"
-  pinterest:
-  soundcloud:
-  stackoverflow: "394133/ivan" # "123456/username" (the last part of your profile url, e.g. http://stackoverflow.com/users/123456/username)
-  steam:
-  tumblr:
-  vine:
-  weibo:
-  xing:
-  youtube: # "https://youtube.com/c/MichaelRoseDesign"
+  links:
+    - { label: LinkedIn, url: "https://www.linkedin.com/in/ivanoats", icon: fa-linkedin }
+    - { label: Instagram, url: "https://instagram.com/storckphotos", icon: fa-instagram }
+    - { label: GitHub, url: "https://github.com/ivanoats", icon: fa-github }
+    - { label: Stack Overflow, url: "https://stackoverflow.com/users/394133/ivan", icon: fa-stack-overflow }
 
 # Reading Files
 include:
@@ -155,8 +48,8 @@ exclude:
   - Rakefile
   - README
   - tmp
-  - /docs # ignore Minimal Mistakes /docs
-  - /test # ignore Minimal Mistakes /test
+  - /docs
+  - /test
 keep_files:
   - .git
   - .svn
@@ -184,11 +77,7 @@ kramdown:
 # Sass/SCSS
 sass:
   sass_dir: _sass
-  # Minimal Mistakes 4.x and its bundled Sass libraries use deprecated syntax.
-  quiet_deps: true
-  # The skin and theme imports in main.scss also warn from the entry point.
-  silence_deprecations: [import]
-  style: compressed # http://sass-lang.com/documentation/file.SASS_REFERENCE.html#output_style
+  style: compressed
 
 # Outputting
 permalink: /:categories/:title/
@@ -203,47 +92,10 @@ plugins:
   - jekyll-gist
   - jekyll-feed
   - jemoji
-  - jekyll-include-cache
-#  - jekyll-responsive-image
   - jekyll-purgecss
 
 # purgecss
 css_dir: "assets/css"
-
-# Archives
-#  Type
-#  - GitHub Pages compatible archive pages built with Liquid ~> type: liquid (default)
-#  - Jekyll Archives plugin archive pages ~> type: jekyll-archives
-#  Path (examples)
-#  - Archive page should exist at path when using Liquid method or you can
-#    expect broken links (especially with breadcrumbs enabled)
-#  - <base_path>/tags/my-awesome-tag/index.html ~> path: /tags/
-#  - <base_path/categories/my-awesome-category/index.html ~> path: /categories/
-#  - <base_path/my-awesome-category/index.html ~> path: /
-category_archive:
-  type: liquid
-  path: /categories/
-tag_archive:
-  type: liquid
-  path: /tags/
-# https://github.com/jekyll/jekyll-archives
-# jekyll-archives:
-#   enabled:
-#     - categories
-#     - tags
-#   layouts:
-#     category: archive-taxonomy
-#     tag: archive-taxonomy
-#   permalinks:
-#     category: /categories/:name/
-#     tag: /tags/:name/
-
-# HTML Compression
-# - http://jch.penibelst.de/
-compress_html:
-  clippings: all
-  ignore:
-    envs: development
 
 # Defaults
 defaults:
@@ -255,6 +107,5 @@ defaults:
       layout: single
       author_profile: true
       read_time: true
-      comments: # true
       share: true
       related: true
