@@ -39,7 +39,7 @@ Four controlled studies give the strongest evidence on speed. They don't agree a
 
 The pattern is that the gain shrinks as the work gets harder. The 56% figure that shows up in slide decks came from one small, well-defined task, and the study's margin of error was wide. On a complex enterprise task, Google measured a gain of about a fifth. In the METR trial, experienced developers working on mature projects they knew well got slower with AI tools, by about a fifth, even though they had expected to speed up. Xu et al. (2025) found the gains went mostly to less-experienced developers, while the core developers on each project wrote less code of their own and spent more time reviewing everyone else's.
 
-Case studies of AI across the whole delivery pipeline report far bigger numbers, with lead times cut in half and deployments many times more frequent (Karuppuchamy, 2026; Ganapathi, 2025; Beshane, 2026). None had randomized controls, and one covers a single team over two sprints. I read them as what a well-governed pipeline might achieve, not what a team should expect.
+Case studies of AI across the whole delivery pipeline report far bigger numbers, with lead times cut in half and deployments many times more frequent (Karuppuchamy, 2026; Ganapathi, 2025; Beshane, 2026). None had randomized controls, and one, a DevSecOps study, covers a single team over two sprints (Gunawan et al., 2026). I read them as what a well-governed pipeline might achieve, not what a team should expect.
 
 ## The bottleneck wasn't where we thought
 
