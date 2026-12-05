@@ -252,6 +252,7 @@ DEPENDENCIES
   jekyll-sitemap
   jemoji (>= 0.13.0)
   liquid-c
+  nokogiri
   rake
   rubocop (~> 1.93)
   webrick (~> 1.8)

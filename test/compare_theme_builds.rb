@@ -58,6 +58,9 @@ before.each do |path, fields|
   if fields['og:type'] == 'article'
     postings = json_ld(doc).select { |item| item['@type'] == 'BlogPosting' }
     abort "#{path}: missing BlogPosting" unless postings.one? && postings.first['headline'] == fields['og:title']
+    unless postings.first['description'] == fields['description']
+      abort "#{path}: BlogPosting description differs from metadata"
+    end
     abort "#{path}: BlogPosting URL differs from canonical" unless postings.first['url'] == fields['canonical']
   end
 
