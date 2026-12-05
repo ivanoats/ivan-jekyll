@@ -9,6 +9,8 @@ set -euo pipefail
 heroes=(
   assets/images/ivan-smiling-teaching-1752w.jpg
   assets/images/ivan-smiling-teaching-876w.jpg
+  assets/images/salish-sea-ferry-map-1752w.png
+  assets/images/salish-sea-ferry-map-876w.png
   assets/images/ivan-monitor-blog.jpg
 )
 
@@ -29,6 +31,6 @@ for img in "${heroes[@]}"; do
   width=$(sips -g pixelWidth "$img" | awk '/pixelWidth/ {print $2}')
   height=$(sips -g pixelHeight "$img" | awk '/pixelHeight/ {print $2}')
   printf '"/%s":\n  width: %s\n  height: %s\n' "$img" "$width" "$height" >> "$data"
-  printf '%-48s jpg %7s  avif %7s  webp %7s\n' "$img" \
+  printf '%-48s src %7s  avif %7s  webp %7s\n' "$img" \
     "$(wc -c < "$img")" "$(wc -c < "$base.avif")" "$(wc -c < "$base.webp")"
 done

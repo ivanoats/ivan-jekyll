@@ -3,6 +3,10 @@ layout: single
 title: "Projects"
 permalink: /projects/
 excerpt: "Open-source maps, charts, and sustainable-web tools by Ivan Storck."
+header:
+  image: /assets/images/salish-sea-ferry-map-1752w.png
+  image_mobile: /assets/images/salish-sea-ferry-map-876w.png
+  image_description: "Salish Sea Ferry Map showing routes from Seattle to Bainbridge Island and Bremerton."
 author_profile: true
 ---
 
