@@ -19,7 +19,8 @@ search: false
      - stronger values under prefers-contrast: more
    ========================================================================== */
 
-@import "verdant/tokens";
+@use "sass:meta";
+@use "verdant/tokens" as *;
 
 @function c($name) {
   @return var(--colors-#{$name});
@@ -63,6 +64,8 @@ $border-radius: $verdant-radius-sm;
 
 /* ---- Theme import ---- */
 
+// Minimal Mistakes 4.x shares variables and mixins across the skin and theme.
+// Keep these imports together until the gem exposes a Sass module API.
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
 @import "minimal-mistakes";
 
@@ -526,4 +529,4 @@ select {
 /* ---- Icons ---- */
 
 // Self-hosted Font Awesome subset; replaces the CDN stylesheet (see _sass/_icons.scss).
-@import "icons";
+@include meta.load-css("icons");

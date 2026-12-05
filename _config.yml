@@ -184,6 +184,10 @@ kramdown:
 # Sass/SCSS
 sass:
   sass_dir: _sass
+  # Minimal Mistakes 4.x and its bundled Sass libraries use deprecated syntax.
+  quiet_deps: true
+  # The skin and theme imports in main.scss also warn from the entry point.
+  silence_deprecations: [import]
   style: compressed # http://sass-lang.com/documentation/file.SASS_REFERENCE.html#output_style
 
 # Outputting
