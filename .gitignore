@@ -10,6 +10,7 @@ aero-debug.log
 node_modules
 .vscode
 .DS_Store
-.claude
+.claude/*
+!.claude/skills/
 vendor/bundle
 .bundle
