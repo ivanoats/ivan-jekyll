@@ -1,9 +1,6 @@
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% assign title = page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once %}
 {% assign description = page.description | default: page.excerpt | default: site.description | markdownify | strip_html | newline_to_br | strip_newlines | replace: '<br />', ' ' | strip | escape_once %}
 {% assign canonical = page.canonical_url | default: page.url | replace: '/index.html', '/' | absolute_url | escape %}
-<title>{{ title }}{% unless title contains site.title %} - {{ site.title }}{% endunless %}{% if paginator.page > 1 %} - Page {{ paginator.page }}{% endif %}</title>
 <meta name="description" content="{{ description }}">
 <meta name="author" content="{{ site.author.name | escape }}">
 <link rel="canonical" href="{{ canonical }}">

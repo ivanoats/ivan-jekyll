@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="{{ site.locale }}">
 <head>
+  <meta charset="utf-8">
+  {% assign title = page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once %}
+  <title>{{ title }}{% unless title contains site.title %} - {{ site.title }}{% endunless %}{% if paginator.page > 1 %} - Page {{ paginator.page }}{% endif %}</title>
   {% include head.html %}
 </head>
 <body>
