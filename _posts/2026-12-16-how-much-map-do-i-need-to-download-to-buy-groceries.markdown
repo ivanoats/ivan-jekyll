@@ -19,7 +19,7 @@ I wanted to see how much work it would take to add nearby services to the Northw
 
 I downloaded the [Overture Maps Places](https://overturemaps.org/) data for Hood River and the bit of Washington across the Columbia. I went through the results looking for places a paddler might walk to and checked the websites for the places I picked. I left out White Salmon. Drawing a rectangle on a map is a lousy way to decide what's within walking distance.
 
-Here's what I wound up with for the [experiment](https://github.com/ivanoats/ndwt-ol-chakra/pull/117). I've included the whole trail dataset for comparison.
+Here's what I wound up with for the [original experiment](https://github.com/ivanoats/ndwt-ol-chakra/pull/117). I've included the whole trail dataset for comparison.
 
 | Dataset | Places | Bytes of compact JSON | Bytes after gzip -9 |
 | --- | ---: | ---: | ---: |
@@ -28,7 +28,7 @@ Here's what I wound up with for the [experiment](https://github.com/ivanoats/ndw
 
 I ran each file through `JSON.parse` and `JSON.stringify` to take out the extra white space, then compressed it with Node's `gzipSync`. That's just the data. You still have to download the code to draw the map, and the map underneath all those little dots.
 
-In the pilot I put the whole list right in the map. Turn on "Nearby services (Hood River)" and you'll find Big Winds and the Hood River Inn along with Safeway and the history museum. The museum is practically next door to the marina.
+In the pilot I put the whole list right in the map. Choose Hood River under Nearby services and you'll find Big Winds and the Hood River Inn along with Safeway and the history museum. The museum is practically next door to the marina.
 
 ## When I'd use PMTiles
 
@@ -40,10 +40,28 @@ I'd have to make the tiles and keep them up to date. At the moment the trail map
 
 I'd be interested in comparing the two ways of serving the same map. I'd empty the browser cache first. Then I'd zoom in on the marina and pan over to the store. Then I'd go back to the marina and see how much I had to download all over again. I can measure that. Whether either version would save me any battery life is anybody's guess.
 
-## I left Lewiston out
+## Why I left Lewiston out the first time
 
-There's a more immediate problem with my little experiment. The trail guide puts the North Lewiston Ramp a few miles up the Clearwater. The coordinates in the file are in whole degrees. Have a look at where [that puts you](https://www.openstreetmap.org/?mlat=46&mlon=-116#map=9/46/-116).
+I ran into a problem when I tried this in Lewiston. The trail guide puts the North Lewiston Ramp a few miles up the Clearwater. The coordinates in the [original file](https://github.com/ivanoats/ndwt-ol-chakra/blob/20e475d4ba629995102d67c4b3919cdbd39058ee/public/data/ndwt.geojson) were in whole degrees. Have a look at where [that puts you](https://www.openstreetmap.org/?mlat=46&mlon=-116#map=9/46/-116).
 
 I could give you a very precise distance to the nearest grocery store from there.
 
-If you know the ramp, would you [send me a pin](https://github.com/ivanoats/ndwt-ol-chakra/issues/new) and tell me how you identified it? I'd like to get the landing in the right place first.
+## Update, December 16, 2026
+
+I asked you to send me a pin for North Lewiston Ramp. As it turns out, I had two of them.
+
+Here's what somebody had written in the notes for Steelhead Park, in the very same file.
+
+> Also see: North Lewiston Ramp
+
+(I suppose I could have read the notes.)
+
+Does "also see" mean there's another place to put in? The [Army Corps of Engineers' master plan for Lower Granite](https://www.nww.usace.army.mil/Portals/28/181003_revised_LGMP_main.pdf#page=90) cleared that up. North Lewiston Ramp and Clearwater Ramp were both old names for Steelhead Park.
+
+The coordinates for Clearwater Ramp put me right between the docks in the aerial photo. Somebody had already marked the [boat ramp on OpenStreetMap](https://www.openstreetmap.org/node/8304758834), practically on top of that point. I kept the Clearwater Ramp coordinates and the Steelhead Park name. You can still look up either of the old names and wind up at [Steelhead Park](https://ndwt-ol-chakra.netlify.app/sites/steelhead-park/).
+
+Over in Clarkston, I had [Greenbelt Ramp](https://ndwt-ol-chakra.netlify.app/sites/greenbelt-ramp/) out in the Snake River, south of the Blue Bridge. The [Corps directions](https://www.nww.usace.army.mil/Locations/District-Locks-and-Dams/Lower-Granite-Lock-and-Dam/Greenbelt-Ramp/) said to look just north of the bridge. Sure enough, there's the ramp, tucked inside the breakwater.
+
+Open the layers menu on the [water trail map](https://ndwt-ol-chakra.netlify.app/) and try Lewiston under Nearby services. There's a Sinclair convenience store and a Super 8 near the ramp. Switch to Clarkston and you'll find the Asotin County Library and Tomato Bros. (I realize you can save yourself the trouble of buying groceries by ordering a pizza.)
+
+And the groceries? From Greenbelt Ramp it's [about a third of a mile to Albertsons](https://github.com/ivanoats/ndwt-ol-chakra/blob/64a35cff31756484adf52bc8a0943ca8ea1c5ce3/docs/plans/openpois-layer.md#lewiston-and-clarkston-services-december-16-2026), according to the routing software. If you've walked it, [which way would you go](https://github.com/ivanoats/ndwt-ol-chakra/issues/new) with a bag of groceries in each hand?
