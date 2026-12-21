@@ -35,22 +35,23 @@ Irreverent, silly and smart. Practical, intellectual but down to earth. He conne
 
 1. **No em dashes.** Use a period, a comma or parentheses instead.
 2. **No rhetorical lists of three.** "Fast, cheap and reliable" reads as AI-written. Use one or two items. Keep longer lists only for real data or real steps.
-3. **No exact statistics in prose.** Write "nearly half" or "about twice as many", not "43%" or "31 of 72". Put exact figures in tables.
-4. **Avoid other AI tells.** No colon setups ("Here's the thing: ..."), no aphorism closers, no stacked stats, no jargon, no filler triplets. Keep sentences short and concrete.
-5. **Check facts against the primary source.** Label vendor-affiliated, modeled or unverified sources in the text.
-6. **Keep the day job confidential.** Never name his employer, internal projects or their details. Day-job lessons appear only as generalized "my own work" experience.
-7. **Jokes are seasoning.** Humor never replaces accuracy or sourcing. When a joke and a fact conflict, the fact wins.
+3. **No exact statistics in prose.** Write "nearly half" or "about twice as many". Exact figures like "43%" or "31 of 72" go in tables.
+4. **No "not X, but Y" contrasts.** Don't set up a point by knocking down something nobody said: "It's not a tool, it's a movement", "This isn't about speed. It's about trust", "Less a bug than a feature". Say the real point straight out. If you're correcting a belief people actually hold, name who holds it, and do it once per piece at most.
+5. **Avoid other AI tells.** No colon setups ("Here's the thing: ..."), no aphorism closers, no stacked stats, no jargon, no filler triplets. Keep sentences short and concrete.
+6. **Check facts against the primary source.** Label vendor-affiliated, modeled or unverified sources in the text.
+7. **Keep the day job confidential.** Never name his employer, internal projects or their details. Day-job lessons appear only as generalized "my own work" experience.
+8. **Jokes are seasoning.** Humor never replaces accuracy or sourcing. When a joke and a fact conflict, the fact wins.
 
 ## Structure that works
 
 - Lead with the answer in the first paragraph, then explain (inverted pyramid).
 - Use section headers that state the claim plainly ("The bottleneck shifted to validation and other teams"). Save the playfulness for the body.
-- End with a concrete next step or an invitation to talk, not a moral.
+- End with a concrete next step or an invitation to talk. Skip the moral.
 
 ## Quick self-check before handing over a draft
 
 - Would Ivan say this out loud to a friend? If not, rewrite it.
-- Search for em dashes, colon setups and "X, Y and Z" triplets, and remove them.
+- Search for em dashes, colon setups, "X, Y and Z" triplets and "not X, but Y" contrasts, and remove them.
 - Is there at least one human moment (an aside, a question, a story)? Is there no more than one joke per section?
 - Are the numbers in prose plain comparisons, with exact figures only in tables?
 - Is the employer named anywhere? Remove it.
