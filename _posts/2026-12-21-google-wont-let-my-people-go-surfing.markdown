@@ -2,7 +2,7 @@
 layout: single
 title: "Google Won't Let My People Go Surfing"
 date: '2026-12-21 09:00:00'
-excerpt: "Google now wants you to sign in before it shows you a fourth page of results. With apologies to Yvon Chouinard, the open web's surf policy just got a lot stricter."
+excerpt: "Google now wants you to sign in before it shows you a fourth page of results. Sorry, Yvon Chouinard. Google just put a lifeguard on the beach."
 tags:
 - google
 - search
@@ -10,40 +10,46 @@ tags:
 - work
 ---
 
-Google has quietly stopped letting signed-out people surf the web as long as they like. Since the middle of December, if you aren't logged in on a desktop browser, Google shows you about three pages of results and then asks you to [sign in "to verify you're a human and see more results"](https://www.inc.com/chloe-aiello/google-search-now-stops-signed-out-users-after-3-pages-theres-1-exception/91457521). Google didn't announce it. SEO folks noticed when their rank trackers broke.
+Remember surfing the web? Google is putting a lifeguard on the beach. If you're not signed in on a desktop browser, Google now shows you about three pages of results and then wants you to [sign in "to verify you're a human and see more results"](https://www.inc.com/chloe-aiello/google-search-now-stops-signed-out-users-after-3-pages-theres-1-exception/91457521). No announcement. SEO people noticed first, when their rank trackers fell over.
 
-With apologies to Yvon Chouinard, this is the opposite of *Let My People Go Surfing*.
+Sorry, Yvon Chouinard. I'm borrowing your title.
 
-## Patagonia's surf policy runs on trust
+**[IVAN: a real moment when you went past page three, or hit this wall yourself. One or two sentences.]**
 
-If you haven't read it, Chouinard's book (first published in 2005) is part memoir and part employee handbook for Patagonia. The famous bit is the flextime policy. When the swell is good, you can leave your desk and go surfing, as long as your work gets done. Patagonia's headquarters is in Ventura, close enough to the break that this is a real policy and not a poster in the break room.
+## Chouinard lets his people go surfing
 
-The policy works because most people aren't jerks. They catch a few waves, come back, and finish the work. Chouinard decided the occasional slacker was a fair price for treating everyone else like an adult. (I am a paddleboard racer, so I am surf-adjacent at best. I still think about this book every time a calendar invite lands on a nice morning.)
+*Let My People Go Surfing* came out in 2005. It's Chouinard's story of Patagonia, and it doubles as the company's employee handbook. The bit everybody remembers is flextime. Good swell? Go surfing. Just get your work done. Patagonia's headquarters is in Ventura, right by a surf break, so people actually use it.
 
-## Google's surf policy also ran on trust
+It works because most people aren't jerks. They catch some waves, then come back and finish the thing. Chouinard figured a few slackers was a fair trade for treating everybody else like grownups.
 
-"Surfing the Internet" was popularized by a librarian, [Jean Armour Polly](https://www.npr.org/2024/03/08/1236671339/librarian-internet-surf-libraries-jean-armour-polly), back in 1992. For most of the time since, Google has been the beach. You walked up, typed whatever you were curious about, and paddled out as far as you wanted. Page two, page eleven. No ID check at the lifeguard stand.
+I've been on about this for a while. Back in 2015 I wrote that [flexible schedules help diversity]({% post_url 2015-10-12-want-to-increase-gender-diversity-encourage-flexible-schedules %}), and griped that I had to disguise my own workout as a meeting on my calendar. Still ridiculous!
 
-That was Google's own version of Chouinard's deal. Let anyone surf, anonymously, and trust that most of them are people looking for stuff. The few who abuse it are a cost of doing business.
+**[IVAN: your own take on the book or on Patagonia, if you have one.]**
 
-## The bots never came back from the beach
+## Google used to let everybody surf
 
-So what changed? A Google spokesperson told reporters, "We regularly take steps to protect our services from spam and abuse," and added that [most users find what they need in the first few pages](https://www.inc.com/chloe-aiello/google-search-now-stops-signed-out-users-after-3-pages-theres-1-exception/91457521). Google didn't spell out who the abusers are. Android Police and others, [as summed up by gHacks](https://www.ghacks.net/2026/12/20/google-search-signed-out-limit-three-pages/), point at automated scrapers, including the SEO tools that read dozens of pages of results to track rankings and the AI companies that want fresh search data. Semrush, one of those SEO tools, [said on X](https://www.etvbharat.com/en/technology/google-sign-in-after-page-three-desktop-users-semrush-seo-tools-enn26121807557) that the change "affects every SEO tool that reads Google results," and paused some of its own data updates for a day.
+A librarian named [Jean Armour Polly](https://www.npr.org/2024/03/08/1236671339/librarian-internet-surf-libraries-jean-armour-polly) popularized "surfing the Internet" back in 1992. Google has been the beach ever since. You typed whatever weird thing you were wondering about and paddled out to page eleven if you felt like it. Nobody asked for ID.
 
-In Patagonia terms, these are the employees who went surfing and never came back. Except they don't need sleep, and they never run out of vacation days.
+Same deal as Chouinard, really. Let anybody in, and figure most of them are people looking for stuff.
 
-I get it. If half your beach is robots, you put up a gate. Chouinard could afford trust because Patagonia hires people. Google serves anybody with an HTTP client. (I used AI tools to help research this post, so I am part of the problem. I signed in.)
+## Then the robots showed up
 
-## Where the metaphor breaks
+Google's explanation, from a spokesperson: "We regularly take steps to protect our services from spam and abuse." Also, [most users find what they need in the first few pages](https://www.inc.com/chloe-aiello/google-search-now-stops-signed-out-users-after-3-pages-theres-1-exception/91457521). Google didn't say who is doing the abusing. Android Police and others, [as summed up by gHacks](https://www.ghacks.net/2026/12/20/google-search-signed-out-limit-three-pages/), think it's scrapers. That means SEO tools that crawl page after page of results to track rankings, and AI companies hungry for fresh search data. Semrush (one of those SEO tools) [said on X](https://www.etvbharat.com/en/technology/google-sign-in-after-page-three-desktop-users-semrush-seo-tools-enn26121807557) that the change "affects every SEO tool that reads Google results," and paused some of its own data for a day.
 
-The two stories split here. Patagonia's policy is about the employee. Google's gate is about Google.
+So the bots are the Patagonia employees who paddle out and never come back. They don't sleep, either.
 
-Signing in doesn't just prove you're a human. It ties your searches to an account, which is the thing Google's ad business runs on. Google says most people won't notice, and that's probably true. Hardly anyone goes past page three. (Old joke: the best place to hide a body is page two of Google.) But the people who *do* dig deep are researchers and reporters, the people checking whether the first page tells the whole story. Those are the folks I'd most want surfing freely.
+Honestly, I get it. If your beach is full of robots, you build a fence. Chouinard can trust his people because he hires them. Google has to serve anyone with an HTTP client. (Full disclosure: AI tools helped me research this post. I'm part of the problem!)
 
-For now, the mobile browser is the unguarded beach. [Inc.](https://www.inc.com/chloe-aiello/google-search-now-stops-signed-out-users-after-3-pages-theres-1-exception/91457521) and [ETV Bharat](https://www.etvbharat.com/en/technology/google-sign-in-after-page-three-desktop-users-semrush-seo-tools-enn26121807557) both report the limit doesn't apply there yet. I wouldn't count on that lasting. Other search engines don't have the gate either, if you want to vote with your thumbs.
+## Signing in also helps Google
 
-## Go surfing anyway
+Proving you're human is the official reason. Signing in also hands Google an account to hang your searches on, and that's what its ad business runs on. Funny how that works out.
 
-Chouinard's point was never really about surfing. It was that trusting people mostly works, and that a company should be built around the people it serves. Google built the open web's front door on that same bet, and now it's checking IDs.
+Google is probably right that most people won't notice. Who goes to page four? (Old joke: the best place to hide a body is page two of Google.) The people who do dig that deep are researchers and reporters, checking whether page one tells the whole story. I want those folks surfing as much as they like.
 
-Have you hit the sign-in wall yet? Did you sign in or switch search engines? Tell me on [Bluesky](https://bsky.app/profile/ivanstorck.com). And if the swell is up where you are, go surfing. Your work will still be there.
+For now there's a loophole. [Inc.](https://www.inc.com/chloe-aiello/google-search-now-stops-signed-out-users-after-3-pages-theres-1-exception/91457521) and [ETV Bharat](https://www.etvbharat.com/en/technology/google-sign-in-after-page-three-desktop-users-semrush-seo-tools-enn26121807557) both say mobile browsers don't hit the wall yet. I wouldn't bet on that lasting. Other search engines don't have a wall at all.
+
+**[IVAN: what you're actually going to do. Sign in, switch search engines (which one?), or shrug.]**
+
+## Tell me about your beach
+
+Have you hit the sign-in wall? Did you sign in, or bail to another search engine? Find me on [Bluesky](https://bsky.app/profile/ivanstorck.com). And if the swell's up where you are, YO, GO SURFING ALREADY.
