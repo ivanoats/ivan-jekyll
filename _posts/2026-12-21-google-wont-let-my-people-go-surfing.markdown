@@ -14,7 +14,7 @@ Remember surfing the web? Google is putting a lifeguard on the beach. If you're 
 
 Sorry, Yvon Chouinard. I'm borrowing your title.
 
-**[IVAN: a real moment when you went past page three, or hit this wall yourself. One or two sentences.]**
+Personally, I don't have the patience to go past page three of Google, unless I'm trying to do thorough research on a topic, and I don't actually mind being signed in for that. But I can see why it bothers people, especially if they're researching something sensitive like health.
 
 ## Chouinard lets his people go surfing
 
@@ -48,7 +48,7 @@ Google is probably right that most people won't notice. Who goes to page four? (
 
 For now there's a loophole. [Inc.](https://www.inc.com/chloe-aiello/google-search-now-stops-signed-out-users-after-3-pages-theres-1-exception/91457521) and [ETV Bharat](https://www.etvbharat.com/en/technology/google-sign-in-after-page-three-desktop-users-semrush-seo-tools-enn26121807557) both say mobile browsers don't hit the wall yet. I wouldn't bet on that lasting. Other search engines don't have a wall at all.
 
-**[IVAN: what you're actually going to do. Sign in, switch search engines (which one?), or shrug.]**
+Me? I'm not switching off the Google ecosystem just yet, but I reserve the right to voice my opinion on it, and share what I do and don't like.
 
 ## Tell me about your beach
 
