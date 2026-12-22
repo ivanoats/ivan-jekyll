@@ -2,7 +2,7 @@
 layout: single
 title: "How I Used Copilot and Codex for Architecture Work in 2026"
 date: '2026-12-09 09:00:00'
-excerpt: "Two AI assistants didn't design anything for me this year. They helped me turn a changed requirement into a question a real person could answer, and the most useful moments were when they disagreed."
+excerpt: "This year two AI assistants helped me turn a changed requirement into a question a real person could answer. The most useful moments were when they disagreed."
 tags:
 - ai
 - software-architecture
@@ -10,27 +10,27 @@ tags:
 - codex
 ---
 
-GitHub Copilot and OpenAI Codex earned their keep this year, just not in the way the marketing suggests. They didn't design anything for me. They helped me get from "the requirements changed" to a question a real person could actually answer. I could follow a design decision into the code and see where the two disagreed. Then I could walk a much narrower question over to the people who owned it.
+GitHub Copilot and OpenAI Codex earned their keep this year by helping me get from "the requirements changed" to a question a real person could actually answer. I could follow a design decision into the code and see where the two disagreed. Then I could walk a much narrower question over to the people who owned it.
 
 The habit I'd change is knowing when to stop. More than once, the most useful next step was a short conversation I could have had *before* I generated a very convincing implementation plan.
 
 ## Two assistants that disagree beat one that agrees with you
 
-It usually started the same way. A requirement changed partway through a project (this is software, so of course it did). Instead of asking one assistant what to do, I gave the same question to Copilot and to Codex separately. No peeking at each other's homework. I wanted each one to form its own view of the existing code before it saw the other's answer. Where does the system already support this change? Which parts of the proposed design quietly depend on an assumption?
+It usually started the same way. A requirement changed partway through a project (this is software, so of course it did). Instead of asking one assistant what to do, I gave the same question to Copilot and to Codex separately. I wanted each one to form its own view of the existing code before it saw the other's answer. Where does the system already support this change? Which parts of the proposed design depend on an assumption?
 
-The interesting reading was always where they disagreed. In one review, Codex flagged a mistake in Copilot's architecture analysis that would have sent me on another round of investigation. Codex wasn't magically smarter. What made the correction useful was that I could check both claims against the repository, and the repository settled it.
+The interesting reading was always where they disagreed. In one review, Codex flagged a mistake in Copilot's architecture analysis that would have sent me on another round of investigation. The correction was useful because I could check both claims against the repository, and the repository settled it.
 
 If you sail, you know this feeling. When the chartplotter and the paper chart disagree about where the rocks are, you don't split the difference. You go find the buoy.
 
-The research I found speaks to the limits of self-review rather than proving that a second model helps. Google DeepMind researchers found that when models are asked to review their own reasoning without any outside feedback, they mostly don't improve, and sometimes they talk themselves out of a right answer ([Huang et al., 2024](https://arxiv.org/abs/2310.01798)). Asking the same assistant "are you sure?" is a bit like asking your dog if it ate the sandwich. The case for a *different* assistant is my own experience, not something that paper tested.
+The research I found is about self-review. Google DeepMind researchers found that when models are asked to review their own reasoning without any outside feedback, they mostly don't improve, and sometimes they talk themselves out of a right answer ([Huang et al., 2024](https://arxiv.org/abs/2310.01798)). Asking the same assistant "are you sure?" is a bit like asking your dog if it ate the sandwich. The case for a *different* assistant comes from my own experience. That paper didn't test it.
 
-Before you get too excited about two models, though, there's a catch. A team that compared more than 350 language models found that the bigger, more accurate ones tend to make the *same* mistakes, even when they come from different companies. On one benchmark, when two models were both wrong, they picked the same wrong answer more often than not ([Kim et al., 2025](https://arxiv.org/abs/2506.07962)). So I treat disagreement as a flag worth chasing, and agreement as a hypothesis that still has to survive contact with the code.
+Before you get too excited about two models, though, there's a catch. A team that compared hundreds of language models found that the bigger, more accurate ones tend to make the *same* mistakes, even when they come from different companies. On one benchmark, when two models were both wrong, they picked the same wrong answer more often than not ([Kim et al., 2025](https://arxiv.org/abs/2506.07962)). So I treat disagreement as a flag worth chasing, and agreement as a hypothesis that still has to hold up against the code.
 
 I'd give either tool an instruction like this:
 
 > Show me where the current implementation supports this conclusion. If the design document says something different, point me to both places and leave the discrepancy open.
 
-That last sentence does a lot of work. A design document might describe an approved change that engineering hasn't built yet. Or the code might reflect a decision nobody wrote down. I want to see the discrepancy while I can still ask someone who remembers why it exists. An assistant that helpfully "resolves" it for me has just erased the most important clue.
+That last sentence matters. A design document might describe an approved change that engineering hasn't built yet. Or the code might reflect a decision nobody wrote down. I want to see the discrepancy while I can still ask someone who remembers why it exists. An assistant that helpfully "resolves" it for me has just erased the most important clue.
 
 ## Ask who will run it before you split it up
 
@@ -44,15 +44,15 @@ Later, in a review before deployment, people with different specialties caught d
 
 ## A ticket can make a guess look settled
 
-Microsoft 365 Copilot helped me pick the thread back up between meetings. I used it to pull open questions out of discussions and draft follow-ups while I bounced between projects. Genuinely handy.
+Microsoft 365 Copilot helped me pick the thread back up between meetings. I used it to pull open questions out of discussions and draft follow-ups while I bounced between projects. Handy.
 
 The trouble started when an unanswered question traveled. It began as an open item in meeting notes. Then it showed up in a design document with a plausible answer filled in. Then it landed in Jira. By the time a developer saw it, that plausible answer looked like an agreed business rule. (Acceptance criteria give a guess a surprisingly professional appearance.)
 
-A Microsoft Research team surveyed a few hundred knowledge workers about how they use generative AI at work. People who trusted the AI more reported doing less critical thinking about its output, while people who were confident in their own skills did more ([Lee et al., 2025](https://doi.org/10.1145/3706598.3713778)). It's self-reported survey data, so take it as a signal rather than a law. But it matches what I saw. A neatly formatted ticket is exactly the moment people stop asking where the answer came from.
+A Microsoft Research team surveyed a few hundred knowledge workers about how they use generative AI at work. People who trusted the AI more reported doing less critical thinking about its output, while people who were confident in their own skills did more ([Lee et al., 2025](https://doi.org/10.1145/3706598.3713778)). It's self-reported survey data, so treat it as a signal. But it matches what I saw. A neatly formatted ticket is exactly the moment people stop asking where the answer came from.
 
 I've seen the reverse happen too. A team changes direction, somebody dutifully updates the architecture decision record, and an older ticket keeps telling a developer to build the previous design. Nobody did anything wrong. The ticket just didn't get the memo.
 
-That's a chore I'd hand to an assistant as a reusable skill. Given an approved decision, find the tickets and documents that still depend on the old one. Then show the owner the conflicting passages side by side so *they* can decide what needs to change. The assistant finds the drift. A human decides what to do about it.
+That's a chore I'd hand to an assistant as a reusable skill. Given an approved decision, find the tickets and documents that still depend on the old one. Then show the owner the conflicting passages side by side so *they* can decide what needs to change.
 
 ## What I'd try next
 
