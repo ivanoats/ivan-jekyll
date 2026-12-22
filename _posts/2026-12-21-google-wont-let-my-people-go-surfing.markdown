@@ -24,7 +24,7 @@ It works because most people aren't jerks. They catch some waves, then come back
 
 I've been on about this for a while. Back in 2015 I wrote that [flexible schedules help diversity]({% post_url 2015-10-12-want-to-increase-gender-diversity-encourage-flexible-schedules %}), and griped that I had to disguise my own workout as a meeting on my calendar. Still ridiculous!
 
-**[IVAN: your own take on the book or on Patagonia, if you have one.]**
+And yes, I have more than occasionally created a "board meeting" on my calendar to go surfing. Especially when it's low tide in Seattle, and a freighter is steaming towards Tacoma at a rate fast enough to create breaking waves on the Shilshole sandbar.
 
 ## Google used to let everybody surf
 
