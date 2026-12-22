@@ -54,6 +54,16 @@ I've seen the reverse happen too. A team changes direction, somebody dutifully u
 
 That's a chore I'd hand to an assistant as a reusable skill. Given an approved decision, find the tickets and documents that still depend on the old one. Then show the owner the conflicting passages side by side so *they* can decide what needs to change.
 
+## Specs and proofs matter more when nobody reads the code
+
+All of this ties into a bigger argument the industry is having right now. Some teams are letting agents run with nobody watching. StrongDM's AI team runs what it calls a software factory with two rules. Humans don't write the code, and humans don't review it. They check the software against test scenarios kept outside the codebase, a bit like the holdout set you'd use to test a machine learning model, and against cloned stand-ins for the services it talks to ([Willison, 2026](https://simonwillison.net/2026/Feb/7/software-factory/)). Simon Willison raised the obvious worry. Tests written by agents only help if the agents don't cheat.
+
+When nobody reads the code, the spec is the thing left to argue about. Martin Kleppmann predicts that AI will bring formal verification (proving code correct with a checker) into the mainstream. Models are getting good at writing proofs, and a proof checker rejects a bad proof no matter how confident the model sounds. His point is that the hard part moves to writing down the right specification ([Kleppmann, 2025](https://martin.kleppmann.com/2025/12/08/ai-formal-verification.html)). That's exactly where my tickets went sideways. A proof that the code matches a made-up business rule is a very rigorous wrong answer.
+
+So is waterfall back? It's a fair question when every change starts with a written spec. Marc Brooker at AWS says no. Spec-driven development pulls the design *up*, out of people's heads and into a versioned document that lives next to the code, and you only write as much of it as the next change needs ([Brooker, 2026](https://brooker.co.za/blog/2026/04/09/waterfall-vs-spec)). Birgitta Böckeler at Thoughtworks is more skeptical. After trying the current tools she wrote that she'd "rather review code than all these markdown files," and she compared specs that replace code to model-driven development, which never caught on for business software ([Böckeler, 2025](https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)). I think they're both right. Write down what you mean, and keep it short enough that a human will actually read it.
+
+The Agile Manifesto holds up fine. "Individuals and interactions over processes and tools" and "welcome changing requirements, even late in development" were written in 2001, and they read like advice for working with agents ([Beck et al., 2001](https://agilemanifesto.org/principles.html)). What has to change is the heavy process that grew up around Agile, all the Jira ceremony built for a world where writing code was the slow part. When an agent can open a pull request before standup ends, a long sprint planning meeting is mostly estimating the wrong thing. The conversations still matter, probably more than before. Every problem in this post got solved by talking to the person who owned the decision.
+
 ## What I'd try next
 
 I'd pilot this on one approved change. Before anyone drafts implementation tickets, I'd ask the person who owns the business rule to confirm it. Then I'd use Copilot and Codex to trace that rule through the design and the current code. Any disagreement that could change what engineering builds would stay visible, with a person's name next to it.
@@ -73,8 +83,13 @@ Are you running two assistants side by side, or have you found a good way to kee
 
 ## Sources
 
+- Beck, K., et al. (2001). _Manifesto for Agile Software Development_ and _Principles behind the Agile Manifesto_. <https://agilemanifesto.org/principles.html>
+- Böckeler, B. (2025, October 15). Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl. _martinfowler.com_. <https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html>
+- Brooker, M. (2026, April 9). Spec Driven Development isn't Waterfall. <https://brooker.co.za/blog/2026/04/09/waterfall-vs-spec>
 - Huang, J., Chen, X., Mishra, S., Zheng, H. S., Yu, A. W., Song, X., & Zhou, D. (2024). Large Language Models Cannot Self-Correct Reasoning Yet. _ICLR 2024_. <https://arxiv.org/abs/2310.01798>
 - Kim, E., Garg, A., Peng, K., & Garg, N. (2025). Correlated Errors in Large Language Models. _ICML 2025_. <https://arxiv.org/abs/2506.07962>
+- Kleppmann, M. (2025, December 8). Prediction: AI will make formal verification go mainstream. <https://martin.kleppmann.com/2025/12/08/ai-formal-verification.html>
 - Lee, H.-P., Sarkar, A., Tankelevitch, L., Drosos, I., Rintel, S., Banks, R., & Wilson, N. (2025). The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers. _CHI 2025_. <https://doi.org/10.1145/3706598.3713778>
 - The New Stack. (2023, May 4). Return of the Monolith: Amazon Dumps Microservices for Video Monitoring. <https://thenewstack.io/return-of-the-monolith-amazon-dumps-microservices-for-video-monitoring/>
 - The New Stack. (2023, June 13). Amazon Prime Video's Microservices Move Doesn't Lead to a Monolith after All. <https://thenewstack.io/amazon-prime-videos-microservices-move-doesnt-lead-to-a-monolith-after-all/>
+- Willison, S. (2026, February 7). How StrongDM's AI team build serious software without even looking at the code. <https://simonwillison.net/2026/Feb/7/software-factory/>
