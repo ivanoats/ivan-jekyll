@@ -42,7 +42,7 @@ Sign up for:
 * [Pivotal Tracker](https://www.pivotaltracker.com/faq#istrackerreallyfreeforpublicprojectsindividualusenonprofitsandeducators)
 
 ### Set up on Mac OS:
-##### <a href="/blog/how-to-set-up-your-computer-for-full-stack-javascript-development#ubuntu">Click here for Ubuntu »</a>
+##### <a href="#ubuntu">Click here for Ubuntu »</a>
 
 * [Homebrew](http://brew.sh) (The instructions are at the end of the web page.)
 
@@ -93,7 +93,7 @@ Sign up for:
 
   * `brew install heroku-toolbelt`
 
-### <div id="ubuntu">Set up on Ubuntu:</div>
+### Set up on Ubuntu: {#ubuntu}
 
 * No need for Homebrew; you already have a perfectly good [package management system](https://help.ubuntu.com/community/AptGet/Howto).
 
