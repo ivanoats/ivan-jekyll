@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "Meet ChartChandler, a mapmaker that checks its own work"
-date: '2026-12-30 12:00:00'
+date: '2026-12-31 09:00:00'
 excerpt: "ChartChandler is open-source software that plans a map around what the reader needs to find, draws it, then checks the finished file for labels that ran into each other."
 header:
   teaser: /assets/images/chartchandler/og.png
@@ -37,6 +37,16 @@ After ChartChandler draws a map, a separate check opens the PDF and measures whe
 It only gets those two do-overs. If the labels still collide after that, it stops and tells you. It also saves every attempt, so you can see what changed and decide whether you agree.
 
 Passing the checks doesn't make a map good. Software can measure whether two words overlap, but a person still has to look at the thing and say yes. (Look at Copper Ford. Its line crosses a road and its label sits on the river. The checker is fine with that. Are you?)
+
+## I wanted to see where a map factory would take me
+
+You've probably heard people talk about software factories. I started ChartChandler wondering what would happen if I built a map factory instead.
+
+I'm gearing up my cartography consulting business, and some of that work is the same fiddly job over and over. Could I automate those parts and still keep the creativity and design in mapmaking? That's the fun part. I'm not giving it away.
+
+It's also a solo practice, so there's nobody at the next desk to tell me my labels are a mess. Checks built on good cartography principles can review my work and keep me honest.
+
+None of this replaces a great community of cartographers. I'm lucky to have [CUGOS](https://cugos.org/) here in Seattle as my brain trust, and they're much better company than a PDF checker.
 
 ## It asks what the reader needs to find
 
@@ -75,6 +85,8 @@ So this is an experiment. Please don't navigate with it.
 
 The main code is free under the Apache 2.0 license. There's an optional piece that draws with QGIS, and that one is GPLv3.
 
-## What map do you wish you had?
+## Help me see where this goes
 
-Tell me who would read it and what they'd be trying to find. [Open an issue on GitHub](https://github.com/ivanoats/ChartChandler/issues), or [find me here](/work-with-me/) if you'd like to work on one together. If you make maps for a living and my labels make you wince, I especially want to hear from you.
+I hope ChartChandler helps me make better maps. I also hope other people in the GIS community pick it up and improve it.
+
+So what map do you need? Tell me who would read it and what they'd be trying to find. [Open an issue on GitHub](https://github.com/ivanoats/ChartChandler/issues), or [find me here](/work-with-me/) if you'd like to work on one together. If you make maps for a living and my labels make you wince, I especially want to hear from you.
