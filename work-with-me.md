@@ -7,6 +7,8 @@ author_profile: true
 
 I build AI-assisted data pipelines for maps, charts, and media, with a check at every stage. I also help software teams adopt AI-assisted development without giving up review or ownership. I take a small number of engagements at a time.
 
+[Email me](mailto:{{ site.author.email }}){: .button}
+
 The work draws on three things I do every week. Architecture: writing down why a decision was made, so it outlasts the people who made it. Open-source web mapping: [Salish Sea Ferry Map](https://salishseaferrymap.com) and [Chartiles](https://chartiles.com). And building software with AI coding agents: [wsg-check](https://wsg-check.com), for example, runs as an MCP server inside AI assistants. By day I'm a software architect for a global retailer, working on content pipelines and AI-assisted development at enterprise scale.
 
 ## Start here: a readiness review

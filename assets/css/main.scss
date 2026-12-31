@@ -85,6 +85,20 @@ main { min-width: 0; width: 100%; max-width: 55ch; margin-inline: auto; overflow
   .author img { width: 7rem; }
 }
 
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .35em 1.2em;
+  border: 1px solid transparent; // visible in forced-colors mode
+  border-radius: v.$verdant-radius-sm;
+  background: c(accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.button, .button:hover { color: c(accent-ink); }
+.button:hover { background: c(accent-strong); }
+
 .prose h2 { padding-block-end: .5em; border-block-end: 1px solid c(border); }
 .prose img, .prose video { max-width: 100%; height: auto; }
 .prose iframe, .prose div { max-width: 100%; }
