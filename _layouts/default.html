@@ -14,7 +14,7 @@
       <nav id="site-nav" aria-label="Primary">
         <ul class="link-list">
           {% for link in site.data.navigation.main %}
-          <li><a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% elsif paginator and link.url == '/blog/' %} aria-current="location"{% endif %}>{{ link.title }}</a></li>
+          <li><a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% elsif link.url == '/blog/' and paginator or link.url == '/blog/' and page.collection == 'posts' %} aria-current="location"{% endif %}>{{ link.title }}</a></li>
           {% endfor %}
         </ul>
       </nav>
@@ -32,7 +32,7 @@
   <footer class="site-footer" id="footer">
     <div class="wrap">
       {% include footer/custom.html %}
-      <a href="{{ '/feed.xml' | relative_url }}"><i class="fas fa-square-rss" aria-hidden="true"></i> Feed</a>
+      <a class="feed-link" href="{{ '/feed.xml' | relative_url }}"><i class="fas fa-square-rss" aria-hidden="true"></i> Feed</a>
       <p>&copy; {{ site.time | date: '%Y' }} {{ site.author.name }}</p>
     </div>
   </footer>

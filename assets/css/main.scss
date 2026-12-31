@@ -61,12 +61,12 @@ a:hover { color: c(accent-strong); }
 .masthead nav { font-size: 1rem; }
 .page__hero-image { display: block; width: 100%; height: auto; max-height: 26rem; object-fit: cover; }
 .reading-layout { display: grid; gap: 2.5rem; padding-block: clamp(2rem, 5vw, 4rem); }
-main { min-width: 0; width: 100%; max-width: 68ch; margin-inline: auto; overflow-wrap: break-word; }
+main { min-width: 0; width: 100%; max-width: 55ch; margin-inline: auto; overflow-wrap: break-word; }
 .author { font-size: .95rem; line-height: 1.5; border-top: 1px solid c(border); padding-top: 1.5rem; }
 .author img { display: block; width: 6rem; height: auto; border-radius: 50%; }
 .author h2 { font-size: 1.35rem; margin: .75rem 0 .25rem; }
 .author h2 a { color: c(accent); }
-.author li a { display: inline-flex; align-items: center; gap: .4em; color: c(ink); }
+.author li a { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; color: c(ink); }
 .author li a:is(:hover, :focus-visible) { color: c(accent); }
 
 // Apply each service's brand color to its icon mask. Labels use Verdant ink.
@@ -76,9 +76,9 @@ main { min-width: 0; width: 100%; max-width: 68ch; margin-inline: auto; overflow
   {% endif %}{% endfor %}
 }
 .author p { margin: .4rem 0; }
-.author ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.author ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1rem; }
 @media (min-width: 56rem) {
-  .reading-layout { grid-template-columns: minmax(10rem, 13rem) minmax(0, 68ch); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .reading-layout { grid-template-columns: minmax(10rem, 13rem) minmax(0, 55ch); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; }
   main { grid-area: 1 / 2; }
   .author { grid-area: 1 / 1; border: 0; padding: 0; }
   .author ul { display: grid; }
@@ -130,6 +130,7 @@ pre { overflow: auto; padding: 1rem; border: 1px solid c(border); }
 .pagination [aria-current] { background: c(accent); color: c(accent-ink); border-radius: v.$verdant-radius-sm; }
 
 .site-footer { border-top: 1px solid c(border); background: c(surface-200); padding-block: 2rem; font-size: .95rem; }
+.site-footer .feed-link { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; }
 .site-footer p { margin: .5rem 0 0; }
 .theme-pref { display: none; border: 0; margin: 0 0 1rem; padding: 0; }
 html[data-theme-resolved] .theme-pref { display: block; }
