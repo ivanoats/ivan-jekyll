@@ -34,7 +34,7 @@ The map passed every automatic check, with labels sitting on top of the streams.
 
 I saw this process unfold as the software factory was building the project. The AI agents discovered this problem, seemingly on their own, but I had also pointed the agents to research cartographic principles and current cartography papers.
 
-There's a check for covered streams now, but I have to turn it on myself.
+ChartChandler has a checkbox for keeping labels off the streams now. It's off unless I tick it, which seems backwards for a map about streams.
 
 ## A matching set of maps can still be wrong
 
@@ -54,8 +54,8 @@ Here's how much of that exists for my trail map.
 |---|---|---|
 | Reader | Walk leaders | Yes, it's in the brief |
 | Task | See where each bend sits relative to the nearest stream | Yes, it's in the brief |
-| What to protect | The streams near those bends | No. I turn on stream checking by hand, for the whole map |
-| Automatic check | Flag any label that covers a stream | Yes, in the experiment. It treats every stream the same |
+| What to protect | The streams near those bends | No. I tick the box by hand, for the whole map |
+| Automatic check | Flag any label that covers a stream | Yes, but it's off by default, and it treats every stream the same |
 | AI critic | Say what gets in the reader's way | Yes, in the experiment |
 | Test with a person | Ask someone to point to the stream nearest a given bend | Not yet |
 {: style="overflow-wrap: break-word"}
