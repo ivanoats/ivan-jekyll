@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "A map can follow every rule and still fail its reader"
-date: '2026-12-31 12:00:00'
+date: '2027-01-01 00:00:00'
 excerpt: "I love maps. They're my friends. So I built a map factory to make computer-made ones better, and it hid the streams on a map that was all about streams."
 header:
   teaser: /assets/images/chartchandler/og.png
