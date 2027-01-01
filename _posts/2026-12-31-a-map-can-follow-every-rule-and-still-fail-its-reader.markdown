@@ -34,32 +34,70 @@ The map passed every automatic check, with labels sitting on top of the streams.
 
 I saw this process unfold as the software factory was building the project. The AI agents discovered this problem, seemingly on their own, but I had also pointed the agents to research cartographic principles and current cartography papers.
 
-There's a check for covered streams now, but I have to turn it on myself. I want the brief to do that. If it says the readers need the streams, the stream check should come on.
+There's a check for covered streams now, but I have to turn it on myself.
 
-## More rules could make every map look the same
+## A matching set of maps can still be wrong
 
-Encoding conventions has a catch. [A review of studies](https://doi.org/10.1080/0144929X.2026.2726451) on creating with AI found that ideas drifted closer together when the task was more tightly constrained. And in [Design Creativity Bench](https://arxiv.org/abs/2610.11539), a preprint about app and website screens, the best AI model followed the brief slightly better than human designers did, but the humans' designs varied a lot more from one brief to the next. (The authors work for Kombai, which makes AI design products.)
+Software teams use a design system, a shared set of buttons and colors, so nobody has to invent a new button for every screen. I want one for maps, too. If I make a paddling guide, the launch symbol on page 40 should mean what it meant on page 4.
 
-I don't want to be handed the same map over and over. So I'm planning an agent that offers up to three designs for the same place, and I'd pick one.
+But a skinny river valley and a round lake need different pages, even in the same guide. [One study of well-made maps](https://doi.org/10.1111/tgis.70329) found that the layouts that scored best on its design measures depended heavily on the shape of the area. And a map can match all its neighbors and still not help the person holding it.
+
+AI tools do seem to lean toward sameness. [Design Creativity Bench](https://arxiv.org/abs/2610.11539), a preprint, gave AI models and human designers written briefs for app and website screens. (The authors work for Kombai, which makes AI design products, so keep that in mind.) The best model followed the briefs slightly better than the humans did. But when the researchers compared designs for the same kind of screen in different lines of business, the human designs varied more, by about half again on their score. That score doesn't say whether anybody could use the screens. [Other](https://arxiv.org/abs/2609.38183) [studies](https://doi.org/10.1080/0144929X.2026.2726451) have also found AI-assisted work drifting toward sameness.
+
+## I want the brief to turn on the right checks
+
+Ready-made parts help an agent follow the rules. When [Cha and colleagues](https://doi.org/10.1145/3772363.3798616) compared three ways of getting AI agents to stick to a design system, prebuilt components scored highest for compliance. Maps have parts like that, too, like the campsite icon. The campsite icon doesn't know this map is about streams, so somebody has to write that down.
+
+Here's how much of that exists for my trail map.
+
+| Part of the brief | For the trail map | Does it exist? |
+|---|---|---|
+| Reader | Walk leaders | Yes, it's in the brief |
+| Task | See where each bend sits relative to the nearest stream | Yes, it's in the brief |
+| What to protect | The streams near those bends | No. I turn on stream checking by hand, for the whole map |
+| Automatic check | Flag any label that covers a stream | Yes, in the experiment. It treats every stream the same |
+| AI critic | Say what gets in the reader's way | Yes, in the experiment |
+| Test with a person | Ask someone to point to the stream nearest a given bend | Not yet |
+{: style="overflow-wrap: break-word"}
+
+Row three is the part I'm missing. If the brief says the readers need the streams near the bends, the stream check should come on by itself. I'd also like it to give me the question to ask a real reader later.
+
+Encoding conventions has a catch, though. Every check is one more rule all the maps have to share, and [a review of studies](https://doi.org/10.1080/0144929X.2026.2726451) on creating with AI found that ideas drifted closer together when the task was more tightly constrained. The more I write down, the more alike my maps could get.
+
+So I'm planning a design agent that offers up to three designs for the same place, all held to the same checks. For a river guide, one might lead with the landforms. Another might be all about where you can get out and find a sandwich. I'd pick the one that suits the trip.
 
 ## I trust AI a lot, but it can't move the river
 
 I trust AI a lot, and that's why I am going to be pushing it as far as it can go to make better maps. I'm excited to see how far I can get with design.
 
-Geography is where I draw the line. Agents can't touch the source coordinates or the names. If one wants a different projection or scale, or wants to change the area shown or simplify a line, it has to ask me.
+Geography is where I draw the line. Agents can't touch the source coordinates or the names. Ordinary code draws those. ([CartoAgent](https://doi.org/10.1080/13658816.2025.2507844), a research project, also keeps map styling separate from the geographic data.) They can suggest the layout and the colors, or which label wins when there isn't room for both.
+
+Every map changes how a river looks, of course. The projection bends it, and simplifying the line irons out some of the wiggles. Those choices, along with the scale and the area shown, go in a draft I approve before anything gets drawn. If an agent wants to change one, it has to ask me.
+
+Some of this is still a plan. Today the regular jobs follow rules I can read, and the agents work in a separate experiment. A print job can reuse an agent's saved answers, but only if I approve it.
 
 ## The next test is a person
 
 An AI critic can tell me a label is in the way. It can't tell me whether you'd find the stream.
 
-Researchers tested that kind of thing with hazard maps, in a preprint called [Agentic Hazard Mapper](https://arxiv.org/abs/2610.32738). Two dozen people did better on tasks like planning a way out, and did them faster, with maps made by AI agents than with the local city's official ones. It was a small group of young adults. A caption also says the AI-made map it shows had its layout adjusted afterward to match the official one, so the AI didn't do all of the layout by itself. My trail map hasn't been tested on anybody yet.
+Researchers tested that kind of thing with hazard maps, in a preprint called [Agentic Hazard Mapper](https://arxiv.org/abs/2610.32738). Two dozen people did a set of tasks, like planning a way out, with maps made by AI agents and with the local city's official ones. They scored higher and finished sooner with the AI-made maps, and said it took less effort. It was a small group of young adults, so please don't run an evacuation on it. A caption also says the AI-made map it shows had its layout adjusted afterward to match the official one, so the AI didn't do all of the layout by itself.
+
+My trail map hasn't had that test. Somebody other than me needs to sit down with it and find the stream closest to the third bend, while I keep my mouth shut and watch where they get stuck.
 
 Rules are made to be broken, but I'm not sure I've made a conscious decision lately to break any cartography rules. Have you? Tell me about it [on Bluesky](https://bsky.app/profile/ivanstorck.com), or [open an issue on GitHub](https://github.com/ivanoats/ChartChandler/issues) if it's something ChartChandler should know.
 
 ## References
 
+Boussioux, L., Zhao, Z., & Cho, K. (2026). One Tool, One Taste? How Vibe Coding Trades Collective Diversity for Individual Creativity. arXiv:2609.38183 (preprint). <https://arxiv.org/abs/2609.38183>
+
+Cha, S., Jo, S., Shin, J., & Seo, K. (2026). Design System-Compliant User Interface Generation with LLM Agents: A Comparative Study of Context Engineering Strategies. CHI 2026 Extended Abstracts, article 206. <https://doi.org/10.1145/3772363.3798616>
+
 de Rooij, A., & Biskjaer, M. M. (2026). Does generative AI make us think alike? A systematic review and meta-analysis of homogenisation effects in human–AI co-creation. Behaviour & Information Technology. Advance online publication. <https://doi.org/10.1080/0144929X.2026.2726451>
 
 Rusia, A., Bhole, A., Gupta, P., & Dey, D. (2026). Design Creativity Bench: Measuring creativity in LLM-Generated UI. arXiv:2610.11539 (preprint). <https://arxiv.org/abs/2610.11539>
 
+Wang, C., Kang, Y., Gong, Z., Zhao, P., Feng, Y., Zhang, W., & Li, G. (2025). CartoAgent: a multimodal large language model-powered multi-agent cartographic framework for map style transfer and evaluation. International Journal of Geographical Information Science, 39, 1904-1937. <https://doi.org/10.1080/13658816.2025.2507844>
+
 Wu, S., Lin, L., Chen, Y., Yokokubo, A., & Hurni, L. (2026). Agentic Hazard Mapper: Emulating Expert Map-Making with AI Agents for Risk Communication. arXiv:2610.32738 (preprint). <https://arxiv.org/abs/2610.32738>
+
+Yang, N., Wu, F., Wei, Z., & Wang, Y. (2026). Learning From Good Maps: A Dataset and Analysis of Layout Patterns. Transactions in GIS, 30(4), e70329. <https://doi.org/10.1111/tgis.70329>
