@@ -34,7 +34,7 @@ The map passed every automatic check, with labels sitting on top of the streams.
 
 I saw this process unfold as the software factory was building the project. The AI agents discovered this problem, seemingly on their own, but I had also pointed the agents to research cartographic principles and current cartography papers.
 
-ChartChandler has a checkbox for keeping labels off the streams now. It's off unless I tick it, which seems backwards for a map about streams.
+Now every print map with streams gets checked for that, and the report lists any name sitting on one.
 
 ## A matching set of maps can still be wrong
 
@@ -54,13 +54,13 @@ Here's how much of that exists for my trail map.
 |---|---|---|
 | Reader | Walk leaders | Yes, it's in the brief |
 | Task | See where each bend sits relative to the nearest stream | Yes, it's in the brief |
-| What to protect | The streams near those bends | No. I tick the box by hand, for the whole map |
-| Automatic check | Flag any label that covers a stream | Yes, but it's off by default, and it treats every stream the same |
+| What to protect | The streams near those bends | No. I tick a box to move labels off streams, for the whole map |
+| Automatic check | Flag any label that covers a stream | Yes, on every print map with streams. It treats every stream the same |
 | AI critic | Say what gets in the reader's way | Yes, in the experiment |
 | Test with a person | Ask someone to point to the stream nearest a given bend | Not yet |
 {: style="overflow-wrap: break-word"}
 
-Row three is the part I'm missing. If the brief says the readers need the streams near the bends, the stream check should come on by itself. I'd also like it to give me the question to ask a real reader later.
+Row three is the part I'm missing. If the brief says the readers need the streams near the bends, the labels should move off those streams without me ticking anything. I'd also like it to give me the question to ask a real reader later.
 
 Encoding conventions has a catch, though. Every check is one more rule all the maps have to share, and [a review of studies](https://doi.org/10.1080/0144929X.2026.2726451) on creating with AI found that ideas drifted closer together when the task was more tightly constrained. The more I write down, the more alike my maps could get.
 
