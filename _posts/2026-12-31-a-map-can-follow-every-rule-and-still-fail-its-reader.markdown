@@ -14,71 +14,67 @@ tags:
 - ai
 ---
 
-A design system can keep a software team from inventing a new button every time it builds a screen. It can't tell them whether the screen makes any sense. Maps have the same problem. You can give every map matching symbols and tasteful colors and still end up with one that gets people lost, beautifully.
+ChartChandler made me a trail map that passed every check I had, and it was still a bad map. The labels were sitting on top of the streams, and the streams were the whole reason for the map.
 
-I found that out while building [ChartChandler](/meet-chartchandler/), my experiment in turning a software factory into a map factory. It made a map that passed every check I had and hid the one thing the brief said its readers needed.
+[ChartChandler](/meet-chartchandler/) is my experiment in building a map factory the way people build software factories. I started it to hand off the repetitive parts of my cartography consulting. I work solo, so its checks stand in for the coworker who would normally look over my shoulder. This time the coworker said "looks great!" and went to lunch.
 
 ## The map passed its checks and hid the streams
 
-I gave an experimental version of ChartChandler a brief for a fictional trail map. I made up the readers as well. They were walk leaders who needed to see where each bend in the trail sits relative to the nearest stream.
+The place on this map is made up, and so are its readers. I told ChartChandler the map was for people who lead group walks, and that they needed to see where each bend in the trail sits relative to the nearest stream.
 
-The first try piled the stop names on top of each other. One AI agent picked a fix, and the new map passed every automatic check. Then a second AI looked at it. It got only the page, the audience and what they needed to do. It pointed out that the labels were covering up the streams. The streams! The thing the map was for!
+The first version piled the stop names on top of each other. An AI agent picked a fix, and the next version passed all the automatic checks. Then a second AI looked at the page. All it had to go on was who the map was for and what they were trying to do, and it said the labels were covering up the streams. THE STREAMS. The thing the map was for!
 
-My checks had measured whether labels hit other labels. Nobody had told them the streams mattered. So now there's an optional check for that, and the next version moved every label off the water. (The critic still had complaints. Critics do.)
+Well, of course it passed. My checks looked for labels bumping into other labels, and nothing in them said that water mattered. There's a check for that now (you have to turn it on), and in the version after that, every label moved off the water. The critic still had complaints. Critics do.
 
-That's one trial in a place that doesn't exist, so it doesn't prove much. It left me with a good question, though. How do you stop a map factory from passing all its own checks while it defeats the point of the map?
+It was one trial on an imaginary trail, so don't read too much into it. But how do I keep a map factory from acing its own tests and missing the point of the map?
 
-## Matching maps are fine until the job changes
+## A matching set of maps can still be wrong
 
-It helps to pull apart three things that get lumped together as good design.
+If you've worked on a software team, you've probably used a design system. It's the shared box of buttons and colors that keeps everybody from inventing a new button for every screen. I want one for maps, too. If I make a paddling guide, the launch symbol on page 40 had better mean what it meant on page 4.
 
-- **Consistency** means shared habits that help the reader. In a paddling guide, the launch symbol on page 40 should mean what it meant on page 4.
-- **Variation** means different situations get different designs. A skinny river valley and a round lake need different pages. [One study of well-made maps](https://doi.org/10.1111/tgis.70329) found that the layouts that scored best on its design measures depended heavily on the shape of the area.
-- **Fitness for purpose** means the reader can do what they came to do.
+But a skinny river valley and a round lake shouldn't get the same page layout just because they're in the same book. In [one study of well-made maps](https://doi.org/10.1111/tgis.70329), which layouts scored best depended a lot on the shape of the area being mapped. And none of that helps if the person holding the map can't do what they came to do. You can follow a design system perfectly and get people lost, beautifully.
 
-A system can be great at the first one and never notice it has missed the last one. Sameness only bothers me when the job calls for something different and the system doesn't adapt.
+I worry about this more when AI is doing the designing. [Design Creativity Bench](https://arxiv.org/abs/2610.11539) is a preprint by people who work for Kombai, which makes AI design products, so add salt to taste. They compared AI models with human designers on written briefs for app and website screens. The best model met nearly everything the briefs asked for, a hair better than the humans did. Then they looked at pairs of designs for the same kind of screen in different lines of business. The two human designs in a pair were a lot less alike, by about half again on the paper's score.
 
-AI tools do seem to lean toward sameness. A preprint called [Design Creativity Bench](https://arxiv.org/abs/2610.11539) gave AI models written briefs for app and website screens. (The authors work for Kombai, which makes AI design products, so keep that in mind.) Every model met more than nine in ten of the listed requirements, and on that measure the best model edged out the human designers. The researchers also took pairs of briefs for the same kind of screen in different lines of business and scored how different the two designs came out. The human pairs scored about half again as high as the AI pairs.
+That only measures variety. It doesn't tell you whether anybody could use the screens. Still, [other](https://arxiv.org/abs/2609.38183) [studies](https://doi.org/10.1080/0144929X.2026.2726451) have found AI-assisted work getting samey, too. Doing what the brief says and noticing that this brief is different from the last one look like separate skills to me, and I need the factory to have both.
 
-That score measures variety. It doesn't say whose designs were better, or whether anybody could use them. [Other](https://arxiv.org/abs/2609.38183) [studies](https://doi.org/10.1080/0144929X.2026.2726451) have also found AI-assisted work drifting toward sameness. For a map factory, I take that as a warning that following the brief and adapting to it are separate skills.
+## I want the brief to turn on the right checks
 
-## Intent has to be written where a check can find it
+Ready-made parts do help an agent follow the rules. [Cha and colleagues](https://doi.org/10.1145/3772363.3798616) tried three ways of getting AI agents to stick to a design system, and prebuilt components scored highest for compliance. Maps have ready-made parts, too. But the campsite icon has no idea that this map is about streams. Somebody has to write that down where a check can find it.
 
-Ready-made parts help an agent follow the rules. When [Cha and colleagues](https://doi.org/10.1145/3772363.3798616) compared three ways of getting AI agents to stick to a design system, assembling prebuilt components scored highest for compliance. Mapmakers have parts like that too, like the campsite icon and the blue for water. But a box of parts doesn't know that this map is about streams.
-
-So what would it look like to write that down? Here's my trail map again, with what exists today and what I still need to build.
+Here's how much of that exists for my trail map.
 
 | Part of the brief | For the trail map | Does it exist? |
 |---|---|---|
 | Reader | Walk leaders | Yes, it's in the brief |
 | Task | See where each bend sits relative to the nearest stream | Yes, it's in the brief |
-| What to protect | The streams near those bends | Proposed. Today a person switches on stream checking for the whole map |
+| What to protect | The streams near those bends | No. I turn on stream checking by hand, for the whole map |
 | Automatic check | Flag any label that covers a stream | Yes, in the experiment. It treats every stream the same |
-| AI critic | Look at the page and the task, and say what gets in the way | Yes, in the experiment |
-| Test with a person | Ask a reader to point to the stream nearest a given bend | Not yet |
+| AI critic | Say what gets in the reader's way | Yes, in the experiment |
+| Test with a person | Ask someone to point to the stream nearest a given bend | Not yet |
 {: style="overflow-wrap: break-word"}
 
-The third row is the missing link. I want "walk leaders need the streams near the bends" to turn on the right check by itself, and to give me the question to ask a real reader at the end.
+See the hole in row three? Right now the stream check only runs if I remember to ask for it. I'd like "walk leaders need the streams near the bends" to turn it on for me, and then hand me the question to ask a real reader later.
 
-There's a catch. Every new check is one more rule that all the maps have to share. [A review of studies](https://doi.org/10.1080/0144929X.2026.2726451) on creating with AI found that the drift toward similar ideas was stronger when the task was more tightly constrained. So the more intent I write down for a machine, the more alike my maps could get. I need something pushing the other way.
+The trouble is that every check I add is one more rule all my maps have to obey. [A review of studies](https://doi.org/10.1080/0144929X.2026.2726451) on creating with AI found that ideas drifted closer together when the task was more tightly constrained. So I could fix my stream problem and end up with a shelf full of maps that all look alike. Oof.
 
-## The river's coordinates stay put, and its looks can change
+## The agent doesn't get to move the river
 
-I like to say the agent never gets to move the river. That needs some explaining, because every map changes how a river looks. The projection bends it, the scale shrinks it, and simplifying the line irons out some of the wiggles.
+If I want agents to come up with different designs, I have to be clear about what they're allowed to change. My short version is that the agent never gets to move the river.
 
-So here's where I'm drawing the boundaries. The source coordinates and the names are off limits to the agents. Ordinary code draws them. ([CartoAgent](https://doi.org/10.1080/13658816.2025.2507844), a research project, also keeps its style agents away from the geographic data.) Agents can propose how the map looks, including the page layout, the colors, the lettering and which labels win when space runs out. The projection, the scale, the area shown and any simplifying belong in the draft I approve before anything gets drawn. Changing one of those means asking me again.
+Any cartographer will tell you that every map moves the river a little. The projection bends it, and simplifying the line irons out some of the wiggles. So here's the longer version. Agents can't touch the source coordinates or the names. Ordinary code draws those. ([CartoAgent](https://doi.org/10.1080/13658816.2025.2507844), a research project, also keeps map styling separate from the geographic data.) Agents can suggest how it all looks, like the page layout and the colors, or which label wins when there isn't room for both. The projection, the scale, the area shown and how much the lines get simplified all go in a draft that I approve before anything gets drawn. If an agent wants to change one of those, it has to come back and ask me.
 
-Part of that is still a plan. Today ChartChandler's regular jobs follow rules I can read. AI agents do their thinking in a separate experiment, and a print job can reuse their saved answers if I approve it. The design agent I have planned is my push against sameness. It would offer up to three different designs for the same place, all held to the same checks. For a river guide, one might put the route up front while another leads with the landforms. A third might be all about where you can get out and find a sandwich. I'd pick the one that suits the trip.
+Some of this is still a plan. Today the regular jobs follow rules I can read, and the agents work in a separate experiment. A print job can reuse an agent's saved answers, but only if I approve it. What I want to add is a design agent that gives me up to three different designs for the same place, all held to the same checks. For a river guide, one might lead with the route and another with the landforms. Maybe the third is all about where you can get out and find a sandwich. Then I pick the one that suits the trip, and with any luck my maps don't all come out looking like cousins.
 
-## The real test is what a reader can do
+## Somebody has to try to use the map
 
-An AI critic caught my stream problem, and I'm glad it did. It still can't tell me whether a real person would find the right stream.
+The AI critic caught my stream problem, and I'm glad it did. It can't tell me whether a person would find the right stream.
 
-For a preprint called [Agentic Hazard Mapper](https://arxiv.org/abs/2610.32738), researchers gave two dozen people two kinds of hazard map, one made by AI agents and one published by the local city. People did a set of tasks with each, including planning a way out. Compared with the official maps, they scored higher on the tasks with the AI-made ones, finished sooner and said it took less effort. A caption in the paper says the AI-made map it shows had its layout adjusted afterward to match the official one, so the AI didn't do all of the layout by itself. It was a small group of young adults, so I wouldn't stretch the result very far. (Please don't run an evacuation on it.) But that's the kind of evidence I want, because it measures what people could do with the map.
+The researchers behind a preprint called [Agentic Hazard Mapper](https://arxiv.org/abs/2610.32738) went and asked people. They gave two dozen of them hazard maps made by AI agents and hazard maps published by the local city, with a set of tasks to do on each, like planning a way out. People did better with the AI-made maps. They were faster, too, and said it took less effort. It was a small group of young adults, though, so please don't run an evacuation on it. And a caption in the paper says the AI-made map it shows had its layout adjusted afterward to match the official one, so the AI didn't do all of the layout by itself. I like the study anyway, because it measured what people could do with the map.
 
-My trail map hasn't had that test. Somebody other than me would need to sit down with it and find the stream closest to the third bend, while I keep my mouth shut and watch where they get stuck.
+My trail map hasn't had that test. I need somebody who isn't me to sit down with it and find the stream closest to the third bend, while I keep my mouth shut and watch where they get stuck. Wherever that is, that's probably my next check.
 
-Do you make maps, or look after a design system? Tell me about a rule you broke because it was getting in your reader's way. I'm [on Bluesky](https://bsky.app/profile/ivanstorck.com), or you can [open an issue on GitHub](https://github.com/ivanoats/ChartChandler/issues).
+If you make maps or look after a design system, I'd love to hear about a rule you broke because it was getting in your reader's way. I'm [on Bluesky](https://bsky.app/profile/ivanstorck.com). If you have ideas for ChartChandler itself, [open an issue on GitHub](https://github.com/ivanoats/ChartChandler/issues).
 
 ## References
 
