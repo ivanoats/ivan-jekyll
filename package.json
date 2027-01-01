@@ -18,7 +18,7 @@
   },
   "homepage": "https://github.com/ivanoats/ivan-jekyll#readme",
   "devDependencies": {
-    "@sustainablewebsites/verdant-design": "0.1.1",
+    "@sustainablewebsites/verdant-design": "0.6.0",
     "purgecss": "^9.1.0"
   },
   "overrides": {
